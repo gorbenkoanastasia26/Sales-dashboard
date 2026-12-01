@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Продажи новых автомобилей в России · 2026</title>
+<style>
+:root{
+ --font-anthropic-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --font-anthropic-serif:Georgia,"Times New Roman",serif;
+ --color-fg:#1f1e1d;--color-fg-muted:#6b6a65;--color-bg:#f7f7f5;--color-panel:#ffffff;--color-border-line:#e6e5e0;
+ --color-ok:#2f7d32;--color-warn:#b7791f;--color-bad:#b3261e;
+ --cds-font-size-caption:13px;--cds-font-size-body:14px;--cds-font-size-heading:17px;--cds-font-size-title:30px;--cds-font-weight-medium:500;
+ --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:24px;--cds-gap-xl:36px;
+ --cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-radius:10px;
+ --cds-chart-grid:#e9e8e3;--cds-text-secondary:#6b6a65;--cds-surface-popover:#ffffff;--cds-border:#dcdbd5;--cds-shadow-popover:0 8px 24px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.08);
+}
+@media (prefers-color-scheme: dark){:root{
+ --color-fg:#f0efec;--color-fg-muted:#a3a29c;--color-bg:#151515;--color-panel:#1f1f1f;--color-border-line:#2f2f2d;
+ --color-ok:#5cb85f;--color-bad:#ef7d75;--cds-chart-grid:#2c2c2a;--cds-text-secondary:#a3a29c;--cds-surface-popover:#303030;--cds-border:#3a3a38;
+}}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+#dash-root{max-width:1280px;margin:0 auto;padding:32px 24px 48px}
+.dash-select{font:inherit;font-size:14px;color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:7px 10px;min-width:200px}
+.dash-skeleton{color:transparent!important;background:var(--color-border-line);border-radius:6px;min-width:80px;display:inline-block}
+.cs-foot{margin-top:24px;font-size:12px;color:var(--color-fg-muted)}
+</style>
+</head>
+<body>
+<div id="dash-root">
+<style>
+.cs-wrap{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.cs-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.cs-lead{color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 0;max-width:60em}
+.cs-lead b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.cs-filters{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:flex-end}
+.cs-filters label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);min-width:200px}
+.cs-sec{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-sm) 0 0}
+.cs-secsub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:2px 0 0}
+.cs-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.cs-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.cs-card.cs-main{border-color:var(--color-fg-muted)}
+.cs-kl{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);display:flex;align-items:center;gap:6px}
+.cs-dot{width:10px;height:10px;border-radius:2px;flex:none}
+.cs-kv{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums lining-nums;margin:6px 0 4px;white-space:nowrap}
+.cs-ks{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums;line-height:1.6}
+.cs-ks b{font-weight:var(--cds-font-weight-medium);color:var(--color-fg)}
+.cs-up{color:var(--color-ok)}.cs-down{color:var(--color-bad)}
+.cs-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md)}
+.cs-h{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.cs-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-sm)}
+.cs-scroll{overflow-x:auto}
+.cs-t{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.cs-t th{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:400;text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line)}
+.cs-t td{padding:7px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.cs-t tr:last-child td{border-bottom:none}
+.cs-t .cs-n{text-align:right}
+.cs-t .cs-rk{color:var(--color-fg-muted);width:1.5em}
+.cs-t .cs-bc{width:26%;min-width:56px}
+.cs-t tr.cs-sel td{background:var(--color-border-line);font-weight:var(--cds-font-weight-medium)}
+.cs-bar{height:6px;border-radius:3px}
+.cs-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.cs-tables .cs-card{min-height:200px}
+.cs-chart{position:relative;min-height:320px}
+.cs-chart svg{display:block}
+.cs-axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.cs-tot text{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.cs-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:var(--cds-font-size-caption);color:var(--cds-text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cs-tip b{display:block;color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.cs-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-sm)}
+.cs-legend span{display:inline-flex;align-items:center;gap:6px}
+</style>
+
+<div class="cs-wrap" lang="ru" data-read>
+  <header id="header">
+    <h1 class="cs-title">Продажи новых автомобилей в России · 2026</h1>
+    <p class="cs-lead"><span data-draw="leadPeriod">—</span>: <span data-draw="leadScope">—</span> — <b data-draw="leadTotal" data-source="kpi" data-field="value" data-where="cat=Total" class="dash-skeleton">—</b> шт., <b data-draw="leadChg" data-source="kpi" data-field="change" data-where="cat=Total" class="dash-skeleton">—</b> к тому же периоду 2025 года.<span class="cs-allonly"> Лидер среди официальных марок — <b data-draw="leadBrand" data-source="topBrands" data-field="brand" data-row="0">—</b> с долей рынка <b data-draw="leadShare" data-source="topBrands" data-field="share" data-row="0">—</b>.</span></p>
+  </header>
+
+  <section class="cs-filters" id="filters">
+    <label>Период
+      <select class="dash-select" data-draw="periodSelect" aria-label="Период" data-source="brandMonth"></select>
+    </label>
+    <label>Бренд
+      <select class="dash-select" data-draw="brandSelect" aria-label="Бренд" data-source="brandMonth"></select>
+    </label>
+  </section>
+
+  <section id="period-block">
+    <h2 class="cs-sec">Итоги за период</h2>
+    <p class="cs-secsub">Изменение — к тому же периоду 2025 года. Доля по типу топлива — в продажах <span data-draw="scopeWord">—</span>.</p>
+  </section>
+  <section class="cs-kpis" id="kpis">
+    <div class="cs-card cs-main" id="kpi-total">
+      <div class="cs-kl" data-draw="totalLabel">—</div>
+      <div class="cs-kv dash-skeleton" data-draw="kv" data-source="kpi" data-field="value" data-where="cat=Total">—</div>
+      <div class="cs-ks"><span data-draw="kc" data-source="kpi" data-field="change" data-where="cat=Total">—</span> к 2025<span class="cs-brandonly"><br><b data-draw="ks" data-source="kpi" data-field="share" data-where="cat=Total">—</b> рынка</span></div>
+    </div>
+    <div class="cs-card" id="kpi-petrol">
+      <div class="cs-kl"><span class="cs-dot" style="background:#2a78d6"></span>ICE</div>
+      <div class="cs-kv dash-skeleton" data-draw="kv" data-source="kpi" data-field="value" data-where="cat=ICE">—</div>
+      <div class="cs-ks"><b data-draw="ks" data-source="kpi" data-field="share" data-where="cat=ICE">—</b> · <span data-draw="kc" data-source="kpi" data-field="change" data-where="cat=ICE">—</span></div>
+    </div>
+    <div class="cs-card" id="kpi-hybrid">
+      <div class="cs-kl"><span class="cs-dot" style="background:#1baf7a"></span>Hybrid</div>
+      <div class="cs-kv dash-skeleton" data-draw="kv" data-source="kpi" data-field="value" data-where="cat=Hybrid">—</div>
+      <div class="cs-ks"><b data-draw="ks" data-source="kpi" data-field="share" data-where="cat=Hybrid">—</b> · <span data-draw="kc" data-source="kpi" data-field="change" data-where="cat=Hybrid">—</span></div>
+    </div>
+    <div class="cs-card" id="kpi-ev">
+      <div class="cs-kl"><span class="cs-dot" style="background:#eda100"></span>EV</div>
+      <div class="cs-kv dash-skeleton" data-draw="kv" data-source="kpi" data-field="value" data-where="cat=EV">—</div>
+      <div class="cs-ks"><b data-draw="ks" data-source="kpi" data-field="share" data-where="cat=EV">—</b> · <span data-draw="kc" data-source="kpi" data-field="change" data-where="cat=EV">—</span></div>
+    </div>
+  </section>
+
+  <section id="last-month">
+    <h2 class="cs-sec">Последний месяц: <span data-draw="lmLabel" data-source="lastMonth">—</span></h2>
+    <p class="cs-secsub">Не зависит от выбранного периода. Сравнение с предыдущим месяцем и с тем же месяцем 2025 года.</p>
+  </section>
+  <section class="cs-kpis" id="last-month-kpis">
+    <div class="cs-card cs-main" id="lm-total">
+      <div class="cs-kl" data-draw="lmTotalLabel">—</div>
+      <div class="cs-kv dash-skeleton" data-draw="lv" data-source="lastMonth" data-field="value" data-where="cat=Total">—</div>
+      <div class="cs-ks"><span data-draw="lmom" data-source="lastMonth" data-field="mom" data-where="cat=Total">—</span> к пред. месяцу<br><span data-draw="lyoy" data-source="lastMonth" data-field="yoy" data-where="cat=Total">—</span> к 2025</div>
+    </div>
+    <div class="cs-card" id="lm-petrol">
+      <div class="cs-kl"><span class="cs-dot" style="background:#2a78d6"></span>ICE</div>
+      <div class="cs-kv dash-skeleton" data-draw="lv" data-source="lastMonth" data-field="value" data-where="cat=ICE">—</div>
+      <div class="cs-ks"><span data-draw="lmom" data-source="lastMonth" data-field="mom" data-where="cat=ICE">—</span> к пред. месяцу<br><span data-draw="lyoy" data-source="lastMonth" data-field="yoy" data-where="cat=ICE">—</span> к 2025</div>
+    </div>
+    <div class="cs-card" id="lm-hybrid">
+      <div class="cs-kl"><span class="cs-dot" style="background:#1baf7a"></span>Hybrid</div>
+      <div class="cs-kv dash-skeleton" data-draw="lv" data-source="lastMonth" data-field="value" data-where="cat=Hybrid">—</div>
+      <div class="cs-ks"><span data-draw="lmom" data-source="lastMonth" data-field="mom" data-where="cat=Hybrid">—</span> к пред. месяцу<br><span data-draw="lyoy" data-source="lastMonth" data-field="yoy" data-where="cat=Hybrid">—</span> к 2025</div>
+    </div>
+    <div class="cs-card" id="lm-ev">
+      <div class="cs-kl"><span class="cs-dot" style="background:#eda100"></span>EV</div>
+      <div class="cs-kv dash-skeleton" data-draw="lv" data-source="lastMonth" data-field="value" data-where="cat=EV">—</div>
+      <div class="cs-ks"><span data-draw="lmom" data-source="lastMonth" data-field="mom" data-where="cat=EV">—</span> к пред. месяцу<br><span data-draw="lyoy" data-source="lastMonth" data-field="yoy" data-where="cat=EV">—</span> к 2025</div>
+    </div>
+  </section>
+
+  <section class="cs-card" id="monthly-chart">
+    <h2 class="cs-h">Продажи по месяцам и типу топлива, 2026</h2>
+    <p class="cs-sub">Все месяцы 2026 года, фильтр периода не применяется. ICE — бензин, дизель и газ. Над столбцом — итог за месяц.</p>
+    <div class="cs-legend"><span><span class="cs-dot" style="background:#2a78d6"></span>ICE</span><span><span class="cs-dot" style="background:#1baf7a"></span>Hybrid</span><span><span class="cs-dot" style="background:#eda100"></span>EV</span></div>
+    <div class="cs-chart" data-draw="fuelChart" data-source="monthlyFuel"></div>
+  </section>
+
+  <h2 class="cs-sec" id="ratings">Рейтинги за период</h2>
+  <section class="cs-tables">
+    <div class="cs-card" id="top-brands">
+      <h3 class="cs-h">Топ-10 брендов</h3>
+      <p class="cs-sub">Официально представленные марки. Доля — от всего рынка.</p>
+      <div class="cs-scroll">
+        <table class="cs-t" data-source="topBrands" data-row-key="brand">
+          <thead><tr><th>#</th><th data-field="brand">Бренд</th><th class="cs-n" data-field="sales">Продажи, шт.</th><th class="cs-n" data-field="share">Доля рынка</th><th class="cs-bc" aria-hidden="true"></th></tr></thead>
+          <tbody data-draw="brandRows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cs-card" id="top-models">
+      <h3 class="cs-h">Топ-10 моделей</h3>
+      <p class="cs-sub" data-draw="modelsSub">—</p>
+      <div class="cs-scroll">
+        <table class="cs-t" data-source="topModels" data-row-key="model">
+          <thead><tr><th>#</th><th data-field="model">Модель</th><th class="cs-n" data-field="sales">Продажи, шт.</th><th class="cs-n" data-field="share">Доля рынка</th><th class="cs-bc" aria-hidden="true"></th></tr></thead>
+          <tbody data-draw="modelRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="cs-sec" id="electrified">Лидеры в гибридах и электромобилях</h2>
+  <section class="cs-tables">
+    <div class="cs-card" id="hybrid-leaders">
+      <h3 class="cs-h">Гибриды</h3>
+      <p class="cs-sub" data-draw="hySub">—</p>
+      <div class="cs-scroll">
+        <table class="cs-t" data-source="hybridLeaders" data-row-key="name">
+          <thead><tr><th>#</th><th data-field="name">Название</th><th class="cs-n" data-field="sales">Гибриды, шт.</th><th class="cs-n" data-field="share">Доля сегмента</th><th class="cs-bc" aria-hidden="true"></th></tr></thead>
+          <tbody data-draw="hybridRows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cs-card" id="ev-leaders">
+      <h3 class="cs-h">Электромобили</h3>
+      <p class="cs-sub" data-draw="evSub">—</p>
+      <div class="cs-scroll">
+        <table class="cs-t" data-source="evLeaders" data-row-key="name">
+          <thead><tr><th>#</th><th data-field="name">Название</th><th class="cs-n" data-field="sales">Электро, шт.</th><th class="cs-n" data-field="share">Доля сегмента</th><th class="cs-bc" aria-hidden="true"></th></tr></thead>
+          <tbody data-draw="evRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="cs-tables">
+    <div class="cs-card" id="hybrid-models">
+      <h3 class="cs-h">Гибриды · топ-10 моделей</h3>
+      <p class="cs-sub" data-draw="hyModelsSub">—</p>
+      <div class="cs-scroll">
+        <table class="cs-t" data-source="hybridModels" data-row-key="model">
+          <thead><tr><th>#</th><th data-field="model">Модель</th><th class="cs-n" data-field="sales">Гибриды, шт.</th><th class="cs-n" data-field="share">Доля сегмента</th><th class="cs-bc" aria-hidden="true"></th></tr></thead>
+          <tbody data-draw="hybridModelRows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cs-card" id="ev-models">
+      <h3 class="cs-h">Электромобили · топ-10 моделей</h3>
+      <p class="cs-sub" data-draw="evModelsSub">—</p>
+      <div class="cs-scroll">
+        <table class="cs-t" data-source="evModels" data-row-key="model">
+          <thead><tr><th>#</th><th data-field="model">Модель</th><th class="cs-n" data-field="sales">Электро, шт.</th><th class="cs-n" data-field="share">Доля сегмента</th><th class="cs-bc" aria-hidden="true"></th></tr></thead>
+          <tbody data-draw="evModelRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <p class="cs-note" id="note">В рейтинги брендов и лидеров не входят марки, которые официально приостановили поставки в Россию или продаются только через параллельный импорт. За выбранный период в первую десятку попали бы: <span data-draw="excluded" data-source="brandMonth">—</span>. При выборе бренда таблицы моделей и лидеров показывают модели этого бренда. ICE — бензиновые, дизельные и газовые автомобили. Источник: WebMIS, регистрации новых легковых и коммерческих автомобилей, Россия.</p>
+</div>
+
+<p class="cs-foot">Снимок данных WebMIS: январь 2025 – октябрь 2026. Обновлено 1 декабря 2026.</p>
+<script src="vendor/d3.min.js"></script>
+<script>
+window.dash = (() => {
+  const files = {brandMonth: 'data/brand_month.json', modelMonth: 'data/model_month.json'};
+  const src = {}, calcs = {}, draws = [], ons = [];
+  let cache = {};
+  const q = new URLSearchParams(location.hash.slice(1));
+  let params = {period: q.get('period') || 'ytd', brand: q.get('brand') || ''};
+  Object.keys(files).forEach((id) => { src[id] = {status: 'loading', data: []}; });
+  function data(id) {
+    if (src[id]) return src[id];
+    const c = calcs[id];
+    if (!c) return {status: 'missing', data: []};
+    if (!(id in cache)) {
+      const ins = c.inputs.map(data);
+      if (ins.some((x) => x.status === 'loading')) return {status: 'loading', data: null};
+      if (ins.some((x) => x.status !== 'ok')) return {status: 'error', data: null};
+      try { cache[id] = {status: 'ok', data: c.fn(...ins.map((x) => x.data))}; }
+      catch (e) { console.error(e); cache[id] = {status: 'error', data: null}; }
+    }
+    return cache[id];
+  }
+  function render() {
+    cache = {};
+    ons.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } });
+    draws.forEach(([name, fn]) => document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+      try { fn(el); } catch (e) { console.error(name, e); }
+    }));
+  }
+  function start() {
+    render();
+    Object.entries(files).forEach(([id, url]) => fetch(url).then((r) => r.json())
+      .then((rows) => { src[id] = {status: 'ok', data: rows}; render(); })
+      .catch((e) => { console.error(e); src[id] = {status: 'error', data: []}; render(); }));
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 150); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start);
+  return {
+    data, colors: ['#2a78d6', '#eb6834', '#1baf7a'],
+    calc: (id, o) => { calcs[id] = o; },
+    draw: (name, fn) => draws.push([name, fn]),
+    onData: (fn) => ons.push(fn),
+    params: () => ({...params}),
+    setParams: (p) => {
+      params = {...params, ...p};
+      const h = new URLSearchParams(); if (params.period !== 'ytd') h.set('period', params.period); if (params.brand) h.set('brand', params.brand);
+      history.replaceState(null, '', h.toString() ? '#' + h : location.pathname);
+      render();
+    }
+  };
+})();
+</script>
+<script>
+dash.calc('kpi', {
+  title: 'Итоги за период по типу топлива',
+  description: 'Продажи выбранного бренда (или всего рынка) за выбранный период: всего и по типу топлива, доля и изменение к тому же периоду 2025.',
+  inputs: ['brandMonth'],
+  fn: (brandMonth) => {
+    const months = [...new Set(brandMonth.map((r) => r.month))].sort();
+    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const p = dash.params().period || 'ytd';
+    const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
+      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const prev = cur.map((m) => '2025' + m.slice(4));
+    const brand = dash.params().brand || '';
+    const sum = (ms, key, b) => brandMonth.filter((r) => ms.includes(r.month) && (!b || r.brand === b)).reduce((s, r) => s + (Number(r[key]) || 0), 0);
+    const market = sum(cur, 'total', '');
+    const groups = [['Total', ['total']], ['ICE', ['petrol', 'diesel', 'gas']], ['Hybrid', ['hybrid']], ['EV', ['ev']]];
+    const scopeTotal = sum(cur, 'total', brand);
+    return groups.map(([cat, keys]) => {
+      const value = keys.reduce((s, k) => s + sum(cur, k, brand), 0);
+      const prevV = keys.reduce((s, k) => s + sum(prev, k, brand), 0);
+      const base = cat === 'Total' ? market : scopeTotal;
+      return {cat, value, prev: prevV, share: base ? Math.round(value / base * 1000) / 10 : null, change: prevV ? Math.round((value / prevV - 1) * 1000) / 10 : null};
+    });
+  }
+});
+dash.calc('lastMonth', {
+  title: 'Последний месяц',
+  description: 'Продажи выбранного бренда (или всего рынка) за последний месяц в данных: всего и по типу топлива, изменение к предыдущему месяцу и к тому же месяцу 2025.',
+  inputs: ['brandMonth'],
+  fn: (brandMonth) => {
+    const months = [...new Set(brandMonth.map((r) => r.month))].sort();
+    const last = months[months.length - 1];
+    const prevM = months[months.length - 2];
+    const yoyM = String(Number(last.slice(0, 4)) - 1) + last.slice(4);
+    const brand = dash.params().brand || '';
+    const sum = (m, key) => brandMonth.filter((r) => r.month === m && (!brand || r.brand === brand)).reduce((s, r) => s + (Number(r[key]) || 0), 0);
+    const groups = [['Total', ['total']], ['ICE', ['petrol', 'diesel', 'gas']], ['Hybrid', ['hybrid']], ['EV', ['ev']]];
+    const pct = (a, b) => b ? Math.round((a / b - 1) * 1000) / 10 : null;
+    return groups.map(([cat, keys]) => {
+      const v = (m) => keys.reduce((s, k) => s + sum(m, k), 0);
+      return {cat, month: last, value: v(last), mom: pct(v(last), v(prevM)), yoy: pct(v(last), v(yoyM))};
+    });
+  }
+});
+dash.calc('topBrands', {
+  title: 'Топ-10 официальных брендов за период',
+  description: 'Десять крупнейших официально представленных марок за выбранный период и их доля во всём рынке. Выбранный бренд, если он не в десятке, добавлен строкой ниже.',
+  inputs: ['brandMonth'],
+  fn: (brandMonth) => {
+    const months = [...new Set(brandMonth.map((r) => r.month))].sort();
+    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const p = dash.params().period || 'ytd';
+    const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
+      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const sel = dash.params().brand || '';
+    const rows = brandMonth.filter((r) => cur.includes(r.month));
+    const market = rows.reduce((s, r) => s + (Number(r.total) || 0), 0);
+    const by = new Map();
+    rows.filter((r) => r.status === 'официальный').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.total) || 0)));
+    const ranked = [...by].sort((a, b) => b[1] - a[1]).map(([brand, sales], i) => ({rank: i + 1, brand, sales, share: Math.round(sales / market * 1000) / 10, selected: brand === sel}));
+    const top = ranked.slice(0, 10);
+    const extra = ranked.find((r) => r.selected && r.rank > 10);
+    return extra ? [...top, extra] : top;
+  }
+});
+dash.calc('topModels', {
+  title: 'Топ-10 моделей за период',
+  description: 'Без выбора бренда — десять самых продаваемых моделей официальных марок; с выбранным брендом — десять его моделей. Доля — от всего рынка.',
+  inputs: ['modelMonth', 'brandMonth'],
+  fn: (modelMonth, brandMonth) => {
+    const months = [...new Set(brandMonth.map((r) => r.month))].sort();
+    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const p = dash.params().period || 'ytd';
+    const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
+      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const sel = dash.params().brand || '';
+    const market = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.total) || 0), 0);
+    const by = new Map();
+    modelMonth.filter((r) => cur.includes(r.month) && (sel ? r.brand === sel : r.status === 'официальный'))
+      .forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.total) || 0)));
+    return [...by].sort((a, b) => b[1] - a[1]).slice(0, 10)
+      .map(([model, sales], i) => ({rank: i + 1, model, sales, share: Math.round(sales / market * 1000) / 10}));
+  }
+});
+dash.calc('hybridLeaders', {
+  title: 'Лидеры в гибридах за период',
+  description: 'Без выбора бренда — десять официальных марок с наибольшими продажами гибридов; с выбранным брендом — его гибридные модели. Доля — от всех гибридов на рынке.',
+  inputs: ['modelMonth', 'brandMonth'],
+  fn: (modelMonth, brandMonth) => {
+    const months = [...new Set(brandMonth.map((r) => r.month))].sort();
+    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const p = dash.params().period || 'ytd';
+    const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
+      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const sel = dash.params().brand || '';
+    const seg = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.hybrid) || 0), 0);
+    const by = new Map();
+    if (sel) modelMonth.filter((r) => cur.includes(r.month) && r.brand === sel).forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.hybrid) || 0)));
+    else brandMonth.filter((r) => cur.includes(r.month) && r.status === 'официальный').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.hybrid) || 0)));
+    return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
+      .map(([name, sales], i) => ({rank: i + 1, name, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null}));
+  }
+});
+dash.calc('evLeaders', {
+  title: 'Лидеры в электромобилях за период',
+  description: 'Без выбора бренда — десять официальных марок с наибольшими продажами электромобилей; с выбранным брендом — его электрические модели. Доля — от всех электромобилей на рынке.',
+  inputs: ['modelMonth', 'brandMonth'],
+  fn: (modelMonth, brandMonth) => {
+    const months = [...new Set(brandMonth.map((r) => r.month))].sort();
+    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const p = dash.params().period || 'ytd';
+    const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
+      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const sel = dash.params().brand || '';
+    const seg = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.ev) || 0), 0);
+    const by = new Map();
+    if (sel) modelMonth.filter((r) => cur.includes(r.month) && r.brand === sel).forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.ev) || 0)));
+    else brandMonth.filter((r) => cur.includes(r.month) && r.status === 'официальный').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.ev) || 0)));
+    return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
+      .map(([name, sales], i) => ({rank: i + 1, name, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null}));
+  }
+});
+dash.calc('monthlyFuel', {
+  inputs: ['brandMonth'],
+  fn: (brandMonth) => {
+    const brand = dash.params().brand || '';
+    const by = new Map();
+    brandMonth.filter((r) => r.month.startsWith('2026') && (!brand || r.brand === brand)).forEach((r) => {
+      const o = by.get(r.month) || {month: r.month, ice: 0, hybrid: 0, ev: 0, total: 0};
+      o.ice += (Number(r.petrol) || 0) + (Number(r.diesel) || 0) + (Number(r.gas) || 0);
+      o.hybrid += Number(r.hybrid) || 0;
+      o.ev += Number(r.ev) || 0;
+      o.total += Number(r.total) || 0;
+      by.set(r.month, o);
+    });
+    return [...by.values()].sort((a, b) => a.month.localeCompare(b.month));
+  }
+});
+dash.calc('hybridModels', {
+  inputs: ['modelMonth', 'brandMonth'],
+  fn: (modelMonth, brandMonth) => {
+    const months = [...new Set(brandMonth.map((r) => r.month))].sort();
+    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const p = dash.params().period || 'ytd';
+    const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
+      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const sel = dash.params().brand || '';
+    const seg = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.hybrid) || 0), 0);
+    const by = new Map();
+    modelMonth.filter((r) => cur.includes(r.month) && (sel ? r.brand === sel : r.status === 'официальный'))
+      .forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.hybrid) || 0)));
+    return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
+      .map(([model, sales], i) => ({rank: i + 1, model, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null}));
+  }
+});
+dash.calc('evModels', {
+  inputs: ['modelMonth', 'brandMonth'],
+  fn: (modelMonth, brandMonth) => {
+    const months = [...new Set(brandMonth.map((r) => r.month))].sort();
+    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const p = dash.params().period || 'ytd';
+    const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
+      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const sel = dash.params().brand || '';
+    const seg = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.ev) || 0), 0);
+    const by = new Map();
+    modelMonth.filter((r) => cur.includes(r.month) && (sel ? r.brand === sel : r.status === 'официальный'))
+      .forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.ev) || 0)));
+    return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
+      .map(([model, sales], i) => ({rank: i + 1, model, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null}));
+  }
+});
+window.csFmt = (() => {
+  const loc = d3.formatLocale({decimal: ',', thousands: ' ', grouping: [3], currency: ['', '']});
+  const int = loc.format(',d'), p1 = loc.format('.1f');
+  return {
+    int: (v) => int(v),
+    pct: (v) => p1(v) + '%',
+    chg: (v) => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + p1(Math.abs(v)) + '%'
+  };
+})();
+window.csWhere = (el) => decodeURIComponent((el.dataset.where || '').split('=')[1] || '');
+window.csMonthNames = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+window.csMonthName = (m) => window.csMonthNames[Number(m.slice(5)) - 1] + ' ' + m.slice(0, 4);
+window.csPeriodLabel = (p, months) => {
+  const last = months.filter((m) => m.startsWith('2026')).pop();
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  if (!p || p === 'ytd') return last ? 'Январь–' + window.csMonthNames[Number(last.slice(5)) - 1] + ' 2026' : 'С начала 2026 года';
+  if (/^q[1-4]$/.test(p)) return p.slice(1) + '-й квартал 2026';
+  return cap(window.csMonthName(p));
+};
+</script>
+
+<script>
+const F = window.csFmt;
+const status = (d, el) => {
+  if (d.status === 'loading') { el.classList.add('dash-skeleton'); el.textContent = ''; return false; }
+  el.classList.remove('dash-skeleton');
+  if (d.status !== 'ok' || !d.data) { el.textContent = d.status === 'error' ? 'не загрузилось' : '—'; return false; }
+  return true;
+};
+function cellDraw(src, field, fmt, colorize) {
+  return (el) => {
+    const d = dash.data(src);
+    if (!status(d, el)) return;
+    const row = d.data.find((r) => r.cat === window.csWhere(el));
+    const v = row ? row[field] : null;
+    el.textContent = v == null ? '—' : fmt(v);
+    if (colorize) { el.classList.toggle('cs-up', v > 0); el.classList.toggle('cs-down', v < 0); }
+  };
+}
+dash.draw('kv', cellDraw('kpi', 'value', F.int));
+dash.draw('ks', cellDraw('kpi', 'share', F.pct));
+dash.draw('kc', cellDraw('kpi', 'change', F.chg, true));
+dash.draw('leadTotal', cellDraw('kpi', 'value', F.int));
+dash.draw('leadChg', cellDraw('kpi', 'change', F.chg));
+dash.draw('lv', cellDraw('lastMonth', 'value', F.int));
+dash.draw('lmom', cellDraw('lastMonth', 'mom', F.chg, true));
+dash.draw('lyoy', cellDraw('lastMonth', 'yoy', F.chg, true));
+
+dash.draw('lmLabel', (el) => {
+  const d = dash.data('lastMonth');
+  el.textContent = d.status === 'ok' && d.data && d.data[0] ? window.csMonthName(d.data[0].month) : '—';
+});
+const brandName = () => dash.params().brand || '';
+dash.draw('totalLabel', (el) => { el.textContent = brandName() ? 'Продажи ' + brandName() : 'Total market'; });
+dash.draw('lmTotalLabel', (el) => { el.textContent = brandName() ? 'Продажи ' + brandName() : 'Total market'; });
+dash.onData(() => {
+  const b = !!(dash.params().brand);
+  document.querySelectorAll('.cs-brandonly').forEach((e) => { e.hidden = !b; });
+  document.querySelectorAll('.cs-allonly').forEach((e) => { e.hidden = b; });
+});
+dash.draw('scopeWord', (el) => { el.textContent = brandName() ? 'бренда ' + brandName() : 'рынка'; });
+dash.draw('leadScope', (el) => { el.textContent = brandName() ? 'продажи ' + brandName() : 'зарегистрировано новых легковых и коммерческих автомобилей'; });
+dash.draw('leadPeriod', (el) => {
+  const d = dash.data('brandMonth');
+  const months = d.status === 'ok' ? [...new Set(d.data.map((r) => r.month))].sort() : [];
+  el.textContent = window.csPeriodLabel(dash.params().period, months);
+});
+dash.draw('modelsSub', (el) => { el.textContent = brandName() ? 'Модели бренда ' + brandName() + '. Доля — от всего рынка.' : 'Модели официально представленных марок. Доля — от всего рынка.'; });
+dash.draw('hySub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке.' : 'Официальные марки. Доля — от всех гибридов на рынке.'; });
+dash.draw('evSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке.' : 'Официальные марки. Доля — от всех электромобилей на рынке.'; });
+
+function leadDraw(field, fmt) {
+  return (el) => {
+    const d = dash.data('topBrands');
+    el.textContent = d.status === 'ok' && d.data && d.data[0] ? fmt(d.data[0][field]) : '—';
+  };
+}
+dash.draw('leadBrand', leadDraw('brand', String));
+dash.draw('leadShare', leadDraw('share', F.pct));
+
+dash.draw('periodSelect', (sel) => {
+  const d = dash.data('brandMonth');
+  const months = d.status === 'ok' ? [...new Set(d.data.map((r) => r.month))].sort().filter((m) => m.startsWith('2026')) : [];
+  const opts = [new Option(window.csPeriodLabel('ytd', months) + ' (с начала года)', 'ytd')];
+  ['q1', 'q2', 'q3', 'q4'].forEach((q) => {
+    const n = Number(q[1]);
+    if (months.some((m) => Math.ceil(Number(m.slice(5)) / 3) === n)) opts.push(new Option(window.csPeriodLabel(q, months), q));
+  });
+  months.slice().reverse().forEach((m) => opts.push(new Option(window.csPeriodLabel(m, months), m)));
+  sel.replaceChildren(...opts);
+  sel.value = dash.params().period || 'ytd';
+  sel.onchange = () => dash.setParams({period: sel.value});
+});
+dash.draw('brandSelect', (sel) => {
+  const d = dash.data('brandMonth');
+  const by = new Map();
+  if (d.status === 'ok') d.data.filter((r) => r.month.startsWith('2026') && r.status !== 'прочие').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.total) || 0)));
+  const brands = [...by].sort((a, b) => b[1] - a[1]).map(([b]) => b);
+  sel.replaceChildren(new Option('Все бренды', ''), ...brands.map((b) => new Option(b, b)));
+  sel.value = dash.params().brand || '';
+  sel.onchange = () => dash.setParams({brand: sel.value});
+});
+
+function tableDraw(id, nameKey, emptyText) {
+  return (tb) => {
+    const d = dash.data(id);
+    tb.replaceChildren();
+    const msg = (t) => { const td = tb.insertRow().insertCell(); td.colSpan = 5; td.className = 'cs-note'; td.textContent = t; };
+    if (d.status === 'loading') return msg('Загрузка…');
+    if (d.status !== 'ok' || !d.data) return msg(d.status === 'error' ? 'Данные не загрузились.' : '—');
+    if (!d.data.length) return msg(emptyText);
+    const max = d3.max(d.data, (r) => r.share) || 1;
+    d.data.forEach((r) => {
+      const tr = tb.insertRow();
+      tr.dataset.key = encodeURIComponent(r[nameKey]);
+      if (r.selected) tr.className = 'cs-sel';
+      const rk = tr.insertCell(); rk.className = 'cs-rk'; rk.textContent = r.rank;
+      tr.insertCell().textContent = r[nameKey];
+      const s = tr.insertCell(); s.className = 'cs-n'; s.textContent = F.int(r.sales);
+      const sh = tr.insertCell(); sh.className = 'cs-n'; sh.textContent = r.share == null ? '—' : F.pct(r.share);
+      const bc = tr.insertCell(); bc.className = 'cs-bc';
+      const bar = document.createElement('div'); bar.className = 'cs-bar';
+      bar.style.width = ((r.share || 0) / max * 100) + '%'; bar.style.background = dash.colors[0];
+      bc.appendChild(bar);
+    });
+  };
+}
+dash.draw('brandRows', tableDraw('topBrands', 'brand', 'Нет продаж за период.'));
+dash.draw('modelRows', tableDraw('topModels', 'model', 'Нет продаж за период.'));
+dash.draw('hybridRows', tableDraw('hybridLeaders', 'name', 'Гибридов за период не продавалось.'));
+dash.draw('evRows', tableDraw('evLeaders', 'name', 'Электромобилей за период не продавалось.'));
+dash.draw('hybridModelRows', tableDraw('hybridModels', 'model', 'Гибридов за период не продавалось.'));
+dash.draw('evModelRows', tableDraw('evModels', 'model', 'Электромобилей за период не продавалось.'));
+dash.draw('hyModelsSub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке.' : 'Модели официальных марок. Доля — от всех гибридов на рынке.'; });
+dash.draw('evModelsSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке.' : 'Модели официальных марок. Доля — от всех электромобилей на рынке.'; });
+
+dash.draw('excluded', (el) => {
+  const d = dash.data('brandMonth');
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const months = [...new Set(d.data.map((r) => r.month))].sort();
+  const last = months.filter((m) => m.startsWith('2026')).pop();
+  const p = dash.params().period || 'ytd';
+  const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
+  const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last) : qs[p] ? qs[p].map((m) => '2026-' + m) : [p];
+  const by = new Map(), st = new Map();
+  d.data.filter((r) => cur.includes(r.month) && r.status !== 'прочие').forEach((r) => { by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.total) || 0)); st.set(r.brand, r.status); });
+  const top = [...by].sort((a, b) => b[1] - a[1]);
+  const cut = top.filter(([b]) => st.get(b) === 'официальный')[9];
+  const ex = top.filter(([b, v]) => st.get(b) !== 'официальный' && cut && v >= cut[1]).map(([b]) => b);
+  el.textContent = ex.length ? ex.join(', ') : 'таких марок нет';
+});
+
+dash.draw('fuelChart', (el) => {
+  const d = dash.data('monthlyFuel');
+  el.replaceChildren();
+  if (d.status === 'loading') { el.classList.add('dash-skeleton'); return; }
+  el.classList.remove('dash-skeleton');
+  if (d.status !== 'ok' || !d.data || !d.data.length) {
+    const p = document.createElement('p'); p.className = 'cs-note';
+    p.textContent = d.status === 'error' ? 'Данные не загрузились.' : 'Нет продаж за 2026 год.';
+    el.appendChild(p); return;
+  }
+  const rows = d.data;
+  const keys = [['ice', 'ICE', '#2a78d6'], ['hybrid', 'Hybrid', '#1baf7a'], ['ev', 'EV', '#eda100']];
+  const W = Math.max(el.clientWidth, 280), H = 320, m = {t: 26, r: 8, b: 28, l: 72};
+  const x = d3.scaleBand().domain(rows.map((r) => r.month)).range([m.l, W - m.r]).padding(0.25);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total) * 1.1 || 1]).nice().range([H - m.b, m.t]);
+  const short = (m2) => window.csMonthNames[Number(m2.slice(5)) - 1].slice(0, 3);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Столбчатая диаграмма продаж по месяцам 2026 года: ICE, Hybrid и EV, с итогом над каждым столбцом');
+  const ticks = y.ticks(5);
+  svg.append('g').selectAll('line').data(ticks).join('line')
+    .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t))
+    .style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').attr('class', 'cs-axis').selectAll('text').data(ticks).join('text')
+    .attr('x', m.l - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end')
+    .text((t) => t === 0 ? '0' : Math.round(t / 1000) + ' тыс.');
+  const series = d3.stack().keys(keys.map((k) => k[0]))(rows);
+  svg.append('g').selectAll('g').data(series).join('g')
+    .style('fill', (s, i) => keys[i][2])
+    .selectAll('rect').data((s) => s).join('rect')
+    .attr('x', (p) => x(p.data.month)).attr('width', x.bandwidth())
+    .attr('y', (p) => y(p[1])).attr('height', (p) => Math.max(0, y(p[0]) - y(p[1])))
+    .style('stroke', 'var(--color-panel)').style('stroke-width', 1);
+  const full = x.step() >= 54;
+  svg.append('g').attr('class', 'cs-tot').selectAll('text').data(rows).join('text')
+    .attr('x', (r) => x(r.month) + x.bandwidth() / 2).attr('y', (r) => y(r.total) - 6).attr('text-anchor', 'middle')
+    .text((r) => full ? window.csFmt.int(r.total) : Math.round(r.total / 1000) + 'k');
+  svg.append('g').attr('class', 'cs-axis').selectAll('text').data(rows).join('text')
+    .attr('x', (r) => x(r.month) + x.bandwidth() / 2).attr('y', H - m.b + 16).attr('text-anchor', 'middle')
+    .text((r) => short(r.month));
+  const tip = document.createElement('div'); tip.className = 'cs-tip'; tip.hidden = true; el.appendChild(tip);
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => x(r.month) - x.step() * x.paddingInner() / 2).attr('width', x.step())
+    .attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointerenter pointermove', (event, r) => {
+      tip.replaceChildren();
+      const h = document.createElement('b'); h.textContent = window.csMonthName(r.month); tip.appendChild(h);
+      [['ICE', r.ice], ['Hybrid', r.hybrid], ['EV', r.ev], ['Всего', r.total]].forEach(([k, v]) => {
+        const line = document.createElement('div'); line.textContent = k + ': ' + window.csFmt.int(v); tip.appendChild(line);
+      });
+      tip.hidden = false;
+      const [px] = d3.pointer(event, el);
+      const left = Math.min(Math.max(px + 12, 0), W - tip.offsetWidth - 4);
+      tip.style.left = left + 'px'; tip.style.top = (m.t) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+});
+</script>
+</div>
+</body>
+</html>
