@@ -75,11 +75,14 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 
 <div class="cs-wrap" lang="ru" data-read>
   <header id="header">
-    <h1 class="cs-title">Продажи новых автомобилей в России · 2026</h1>
-    <p class="cs-lead"><span data-draw="leadPeriod">—</span>: <span data-draw="leadScope">—</span> — <b data-draw="leadTotal" data-source="kpi" data-field="value" data-where="cat=Total" class="dash-skeleton">—</b> шт., <b data-draw="leadChg" data-source="kpi" data-field="change" data-where="cat=Total" class="dash-skeleton">—</b> к тому же периоду 2025 года.<span class="cs-allonly"> Лидер среди официальных марок — <b data-draw="leadBrand" data-source="topBrands" data-field="brand" data-row="0">—</b> с долей рынка <b data-draw="leadShare" data-source="topBrands" data-field="share" data-row="0">—</b>.</span></p>
+    <h1 class="cs-title">Продажи новых автомобилей в России · <span data-draw="yearTitle">—</span></h1>
+    <p class="cs-lead"><span data-draw="leadPeriod">—</span>: <span data-draw="leadScope">—</span> — <b data-draw="leadTotal" data-source="kpi" data-field="value" data-where="cat=Total" class="dash-skeleton">—</b> шт., <b data-draw="leadChg" data-source="kpi" data-field="change" data-where="cat=Total" class="dash-skeleton">—</b> к тому же периоду прошлого года.<span class="cs-allonly"> Лидер среди официальных марок — <b data-draw="leadBrand" data-source="topBrands" data-field="brand" data-row="0">—</b> с долей рынка <b data-draw="leadShare" data-source="topBrands" data-field="share" data-row="0">—</b>.</span></p>
   </header>
 
   <section class="cs-filters" id="filters">
+    <label>Год
+      <select class="dash-select" data-draw="yearSelect" aria-label="Год" data-source="brandMonth"></select>
+    </label>
     <label>Период
       <select class="dash-select" data-draw="periodSelect" aria-label="Период" data-source="brandMonth"></select>
     </label>
@@ -90,13 +93,13 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 
   <section id="period-block">
     <h2 class="cs-sec">Итоги за период</h2>
-    <p class="cs-secsub">Изменение — к тому же периоду 2025 года. Доля по типу топлива — в продажах <span data-draw="scopeWord">—</span>.</p>
+    <p class="cs-secsub">Изменение — к тому же периоду прошлого года. Доля по типу топлива — в продажах <span data-draw="scopeWord">—</span>.</p>
   </section>
   <section class="cs-kpis" id="kpis">
     <div class="cs-card cs-main" id="kpi-total">
       <div class="cs-kl" data-draw="totalLabel">—</div>
       <div class="cs-kv dash-skeleton" data-draw="kv" data-source="kpi" data-field="value" data-where="cat=Total">—</div>
-      <div class="cs-ks"><span data-draw="kc" data-source="kpi" data-field="change" data-where="cat=Total">—</span> к 2025<span class="cs-brandonly"><br><b data-draw="ks" data-source="kpi" data-field="share" data-where="cat=Total">—</b> рынка</span></div>
+      <div class="cs-ks"><span data-draw="kc" data-source="kpi" data-field="change" data-where="cat=Total">—</span> к пред. году<span class="cs-brandonly"><br><b data-draw="ks" data-source="kpi" data-field="share" data-where="cat=Total">—</b> рынка</span></div>
     </div>
     <div class="cs-card" id="kpi-petrol">
       <div class="cs-kl"><span class="cs-dot" style="background:#2a78d6"></span>ICE</div>
@@ -117,34 +120,34 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 
   <section id="last-month">
     <h2 class="cs-sec">Последний месяц: <span data-draw="lmLabel" data-source="lastMonth">—</span></h2>
-    <p class="cs-secsub">Не зависит от выбранного периода. Сравнение с предыдущим месяцем и с тем же месяцем 2025 года.</p>
+    <p class="cs-secsub">Последний месяц выбранного года, фильтр периода на него не влияет. Сравнение с предыдущим месяцем и с тем же месяцем прошлого года.</p>
   </section>
   <section class="cs-kpis" id="last-month-kpis">
     <div class="cs-card cs-main" id="lm-total">
       <div class="cs-kl" data-draw="lmTotalLabel">—</div>
       <div class="cs-kv dash-skeleton" data-draw="lv" data-source="lastMonth" data-field="value" data-where="cat=Total">—</div>
-      <div class="cs-ks"><span data-draw="lmom" data-source="lastMonth" data-field="mom" data-where="cat=Total">—</span> к пред. месяцу<br><span data-draw="lyoy" data-source="lastMonth" data-field="yoy" data-where="cat=Total">—</span> к 2025</div>
+      <div class="cs-ks"><span data-draw="lmom" data-source="lastMonth" data-field="mom" data-where="cat=Total">—</span> к пред. месяцу<br><span data-draw="lyoy" data-source="lastMonth" data-field="yoy" data-where="cat=Total">—</span> к пред. году</div>
     </div>
     <div class="cs-card" id="lm-petrol">
       <div class="cs-kl"><span class="cs-dot" style="background:#2a78d6"></span>ICE</div>
       <div class="cs-kv dash-skeleton" data-draw="lv" data-source="lastMonth" data-field="value" data-where="cat=ICE">—</div>
-      <div class="cs-ks"><span data-draw="lmom" data-source="lastMonth" data-field="mom" data-where="cat=ICE">—</span> к пред. месяцу<br><span data-draw="lyoy" data-source="lastMonth" data-field="yoy" data-where="cat=ICE">—</span> к 2025</div>
+      <div class="cs-ks"><span data-draw="lmom" data-source="lastMonth" data-field="mom" data-where="cat=ICE">—</span> к пред. месяцу<br><span data-draw="lyoy" data-source="lastMonth" data-field="yoy" data-where="cat=ICE">—</span> к пред. году</div>
     </div>
     <div class="cs-card" id="lm-hybrid">
       <div class="cs-kl"><span class="cs-dot" style="background:#1baf7a"></span>Hybrid</div>
       <div class="cs-kv dash-skeleton" data-draw="lv" data-source="lastMonth" data-field="value" data-where="cat=Hybrid">—</div>
-      <div class="cs-ks"><span data-draw="lmom" data-source="lastMonth" data-field="mom" data-where="cat=Hybrid">—</span> к пред. месяцу<br><span data-draw="lyoy" data-source="lastMonth" data-field="yoy" data-where="cat=Hybrid">—</span> к 2025</div>
+      <div class="cs-ks"><span data-draw="lmom" data-source="lastMonth" data-field="mom" data-where="cat=Hybrid">—</span> к пред. месяцу<br><span data-draw="lyoy" data-source="lastMonth" data-field="yoy" data-where="cat=Hybrid">—</span> к пред. году</div>
     </div>
     <div class="cs-card" id="lm-ev">
       <div class="cs-kl"><span class="cs-dot" style="background:#eda100"></span>EV</div>
       <div class="cs-kv dash-skeleton" data-draw="lv" data-source="lastMonth" data-field="value" data-where="cat=EV">—</div>
-      <div class="cs-ks"><span data-draw="lmom" data-source="lastMonth" data-field="mom" data-where="cat=EV">—</span> к пред. месяцу<br><span data-draw="lyoy" data-source="lastMonth" data-field="yoy" data-where="cat=EV">—</span> к 2025</div>
+      <div class="cs-ks"><span data-draw="lmom" data-source="lastMonth" data-field="mom" data-where="cat=EV">—</span> к пред. месяцу<br><span data-draw="lyoy" data-source="lastMonth" data-field="yoy" data-where="cat=EV">—</span> к пред. году</div>
     </div>
   </section>
 
   <section class="cs-card" id="monthly-chart">
-    <h2 class="cs-h">Продажи по месяцам и типу топлива, 2026</h2>
-    <p class="cs-sub">Все месяцы 2026 года, фильтр периода не применяется. ICE — бензин, дизель и газ. Над столбцом — итог за месяц.</p>
+    <h2 class="cs-h">Продажи по месяцам и типу топлива, <span data-draw="yearTitle">—</span></h2>
+    <p class="cs-sub">Все месяцы выбранного года, фильтр периода не применяется. ICE — бензин, дизель и газ. Над столбцом — итог за месяц.</p>
     <div class="cs-legend"><span><span class="cs-dot" style="background:#2a78d6"></span>ICE</span><span><span class="cs-dot" style="background:#1baf7a"></span>Hybrid</span><span><span class="cs-dot" style="background:#eda100"></span>EV</span></div>
     <div class="cs-chart" data-draw="fuelChart" data-source="monthlyFuel"></div>
   </section>
@@ -222,7 +225,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
   <p class="cs-note" id="note">В рейтинги брендов и лидеров не входят марки, которые официально приостановили поставки в Россию или продаются только через параллельный импорт. За выбранный период в первую десятку попали бы: <span data-draw="excluded" data-source="brandMonth">—</span>. При выборе бренда таблицы моделей и лидеров показывают модели этого бренда. ICE — бензиновые, дизельные и газовые автомобили. Источник: WebMIS, регистрации новых легковых и коммерческих автомобилей, Россия.</p>
 </div>
 
-<p class="cs-foot">Снимок данных WebMIS: январь 2025 – октябрь 2026. Обновлено 1 декабря 2026.</p>
+<p class="cs-foot">Снимок данных WebMIS: январь 2022 – октябрь 2026. Обновлено 2 декабря 2026.</p>
 <script src="vendor/d3.min.js"></script>
 <script>
 window.dash = (() => {
@@ -230,7 +233,7 @@ window.dash = (() => {
   const src = {}, calcs = {}, draws = [], ons = [];
   let cache = {};
   const q = new URLSearchParams(location.hash.slice(1));
-  let params = {period: q.get('period') || 'ytd', brand: q.get('brand') || ''};
+  let params = {year: q.get('year') || '2026', period: q.get('period') || 'ytd', brand: q.get('brand') || ''};
   Object.keys(files).forEach((id) => { src[id] = {status: 'loading', data: []}; });
   function data(id) {
     if (src[id]) return src[id];
@@ -268,7 +271,7 @@ window.dash = (() => {
     params: () => ({...params}),
     setParams: (p) => {
       params = {...params, ...p};
-      const h = new URLSearchParams(); if (params.period !== 'ytd') h.set('period', params.period); if (params.brand) h.set('brand', params.brand);
+      const h = new URLSearchParams(); if (params.year !== '2026') h.set('year', params.year); if (params.period !== 'ytd') h.set('period', params.period); if (params.brand) h.set('brand', params.brand);
       history.replaceState(null, '', h.toString() ? '#' + h : location.pathname);
       render();
     }
@@ -278,16 +281,16 @@ window.dash = (() => {
 <script>
 dash.calc('kpi', {
   title: 'Итоги за период по типу топлива',
-  description: 'Продажи выбранного бренда (или всего рынка) за выбранный период: всего и по типу топлива, доля и изменение к тому же периоду 2025.',
+  description: 'Продажи выбранного бренда (или всего рынка) за выбранный период: всего и по типу топлива, доля и изменение к тому же периоду прошлого года.',
   inputs: ['brandMonth'],
   fn: (brandMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
-    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const yr = String(dash.params().year || '2026');
     const p = dash.params().period || 'ytd';
     const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
-    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
-      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
-    const prev = cur.map((m) => '2025' + m.slice(4));
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith(yr))
+      : qs[p] ? qs[p].map((m) => yr + '-' + m).filter((m) => months.includes(m)) : (p.startsWith(yr) ? [p] : []);
+    const prev = cur.map((m) => String(Number(m.slice(0, 4)) - 1) + m.slice(4));
     const brand = dash.params().brand || '';
     const sum = (ms, key, b) => brandMonth.filter((r) => ms.includes(r.month) && (!b || r.brand === b)).reduce((s, r) => s + (Number(r[key]) || 0), 0);
     const market = sum(cur, 'total', '');
@@ -303,12 +306,14 @@ dash.calc('kpi', {
 });
 dash.calc('lastMonth', {
   title: 'Последний месяц',
-  description: 'Продажи выбранного бренда (или всего рынка) за последний месяц в данных: всего и по типу топлива, изменение к предыдущему месяцу и к тому же месяцу 2025.',
+  description: 'Продажи выбранного бренда (или всего рынка) за последний месяц в данных: всего и по типу топлива, изменение к предыдущему месяцу и к тому же месяцу прошлого года.',
   inputs: ['brandMonth'],
   fn: (brandMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
-    const last = months[months.length - 1];
-    const prevM = months[months.length - 2];
+    const yr = String(dash.params().year || '2026');
+    const inYr = months.filter((m) => m.startsWith(yr));
+    const last = inYr.length ? inYr[inYr.length - 1] : months[months.length - 1];
+    const prevM = months[months.indexOf(last) - 1];
     const yoyM = String(Number(last.slice(0, 4)) - 1) + last.slice(4);
     const brand = dash.params().brand || '';
     const sum = (m, key) => brandMonth.filter((r) => r.month === m && (!brand || r.brand === brand)).reduce((s, r) => s + (Number(r[key]) || 0), 0);
@@ -326,11 +331,11 @@ dash.calc('topBrands', {
   inputs: ['brandMonth'],
   fn: (brandMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
-    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const yr = String(dash.params().year || '2026');
     const p = dash.params().period || 'ytd';
     const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
-    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
-      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith(yr))
+      : qs[p] ? qs[p].map((m) => yr + '-' + m).filter((m) => months.includes(m)) : (p.startsWith(yr) ? [p] : []);
     const sel = dash.params().brand || '';
     const rows = brandMonth.filter((r) => cur.includes(r.month));
     const market = rows.reduce((s, r) => s + (Number(r.total) || 0), 0);
@@ -348,11 +353,11 @@ dash.calc('topModels', {
   inputs: ['modelMonth', 'brandMonth'],
   fn: (modelMonth, brandMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
-    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const yr = String(dash.params().year || '2026');
     const p = dash.params().period || 'ytd';
     const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
-    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
-      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith(yr))
+      : qs[p] ? qs[p].map((m) => yr + '-' + m).filter((m) => months.includes(m)) : (p.startsWith(yr) ? [p] : []);
     const sel = dash.params().brand || '';
     const market = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.total) || 0), 0);
     const by = new Map();
@@ -368,11 +373,11 @@ dash.calc('hybridLeaders', {
   inputs: ['modelMonth', 'brandMonth'],
   fn: (modelMonth, brandMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
-    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const yr = String(dash.params().year || '2026');
     const p = dash.params().period || 'ytd';
     const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
-    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
-      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith(yr))
+      : qs[p] ? qs[p].map((m) => yr + '-' + m).filter((m) => months.includes(m)) : (p.startsWith(yr) ? [p] : []);
     const sel = dash.params().brand || '';
     const seg = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.hybrid) || 0), 0);
     const by = new Map();
@@ -388,11 +393,11 @@ dash.calc('evLeaders', {
   inputs: ['modelMonth', 'brandMonth'],
   fn: (modelMonth, brandMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
-    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const yr = String(dash.params().year || '2026');
     const p = dash.params().period || 'ytd';
     const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
-    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
-      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith(yr))
+      : qs[p] ? qs[p].map((m) => yr + '-' + m).filter((m) => months.includes(m)) : (p.startsWith(yr) ? [p] : []);
     const sel = dash.params().brand || '';
     const seg = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.ev) || 0), 0);
     const by = new Map();
@@ -407,7 +412,7 @@ dash.calc('monthlyFuel', {
   fn: (brandMonth) => {
     const brand = dash.params().brand || '';
     const by = new Map();
-    brandMonth.filter((r) => r.month.startsWith('2026') && (!brand || r.brand === brand)).forEach((r) => {
+    brandMonth.filter((r) => r.month.startsWith(String(dash.params().year || '2026')) && (!brand || r.brand === brand)).forEach((r) => {
       const o = by.get(r.month) || {month: r.month, ice: 0, hybrid: 0, ev: 0, total: 0};
       o.ice += (Number(r.petrol) || 0) + (Number(r.diesel) || 0) + (Number(r.gas) || 0);
       o.hybrid += Number(r.hybrid) || 0;
@@ -422,11 +427,11 @@ dash.calc('hybridModels', {
   inputs: ['modelMonth', 'brandMonth'],
   fn: (modelMonth, brandMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
-    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const yr = String(dash.params().year || '2026');
     const p = dash.params().period || 'ytd';
     const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
-    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
-      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith(yr))
+      : qs[p] ? qs[p].map((m) => yr + '-' + m).filter((m) => months.includes(m)) : (p.startsWith(yr) ? [p] : []);
     const sel = dash.params().brand || '';
     const seg = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.hybrid) || 0), 0);
     const by = new Map();
@@ -440,11 +445,11 @@ dash.calc('evModels', {
   inputs: ['modelMonth', 'brandMonth'],
   fn: (modelMonth, brandMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
-    const last = months.filter((m) => m.startsWith('2026')).pop();
+    const yr = String(dash.params().year || '2026');
     const p = dash.params().period || 'ytd';
     const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
-    const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last)
-      : qs[p] ? qs[p].map((m) => '2026-' + m).filter((m) => months.includes(m)) : [p];
+    const cur = p === 'ytd' ? months.filter((m) => m.startsWith(yr))
+      : qs[p] ? qs[p].map((m) => yr + '-' + m).filter((m) => months.includes(m)) : (p.startsWith(yr) ? [p] : []);
     const sel = dash.params().brand || '';
     const seg = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.ev) || 0), 0);
     const by = new Map();
@@ -466,11 +471,13 @@ window.csFmt = (() => {
 window.csWhere = (el) => decodeURIComponent((el.dataset.where || '').split('=')[1] || '');
 window.csMonthNames = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
 window.csMonthName = (m) => window.csMonthNames[Number(m.slice(5)) - 1] + ' ' + m.slice(0, 4);
-window.csPeriodLabel = (p, months) => {
-  const last = months.filter((m) => m.startsWith('2026')).pop();
+window.csPeriodLabel = (p, months, yr) => {
+  yr = String(yr || '2026');
+  const ym = months.filter((m) => m.startsWith(yr));
+  const last = ym[ym.length - 1];
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-  if (!p || p === 'ytd') return last ? 'Январь–' + window.csMonthNames[Number(last.slice(5)) - 1] + ' 2026' : 'С начала 2026 года';
-  if (/^q[1-4]$/.test(p)) return p.slice(1) + '-й квартал 2026';
+  if (!p || p === 'ytd') return !last || ym.length === 12 ? yr + ' год' : 'Январь–' + window.csMonthNames[Number(last.slice(5)) - 1] + ' ' + yr;
+  if (/^q[1-4]$/.test(p)) return p.slice(1) + '-й квартал ' + yr;
   return cap(window.csMonthName(p));
 };
 </script>
@@ -507,6 +514,7 @@ dash.draw('lmLabel', (el) => {
   el.textContent = d.status === 'ok' && d.data && d.data[0] ? window.csMonthName(d.data[0].month) : '—';
 });
 const brandName = () => dash.params().brand || '';
+dash.draw('yearTitle', (el) => { el.textContent = String(dash.params().year || '2026'); });
 dash.draw('totalLabel', (el) => { el.textContent = brandName() ? 'Продажи ' + brandName() : 'Total market'; });
 dash.draw('lmTotalLabel', (el) => { el.textContent = brandName() ? 'Продажи ' + brandName() : 'Total market'; });
 dash.onData(() => {
@@ -519,7 +527,7 @@ dash.draw('leadScope', (el) => { el.textContent = brandName() ? 'продажи 
 dash.draw('leadPeriod', (el) => {
   const d = dash.data('brandMonth');
   const months = d.status === 'ok' ? [...new Set(d.data.map((r) => r.month))].sort() : [];
-  el.textContent = window.csPeriodLabel(dash.params().period, months);
+  el.textContent = window.csPeriodLabel(dash.params().period, months, dash.params().year);
 });
 dash.draw('modelsSub', (el) => { el.textContent = brandName() ? 'Модели бренда ' + brandName() + '. Доля — от всего рынка.' : 'Модели официально представленных марок. Доля — от всего рынка.'; });
 dash.draw('hySub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке.' : 'Официальные марки. Доля — от всех гибридов на рынке.'; });
@@ -534,15 +542,25 @@ function leadDraw(field, fmt) {
 dash.draw('leadBrand', leadDraw('brand', String));
 dash.draw('leadShare', leadDraw('share', F.pct));
 
+dash.draw('yearSelect', (sel) => {
+  const d = dash.data('brandMonth');
+  const years = d.status === 'ok' ? [...new Set(d.data.map((r) => r.month.slice(0, 4)))].sort() : [];
+  const opts = years.filter((y) => years.includes(String(Number(y) - 1))).reverse();
+  sel.replaceChildren(...(opts.length ? opts : ['2026']).map((y) => new Option(y, y)));
+  sel.value = String(dash.params().year || '2026');
+  sel.onchange = () => dash.setParams({year: sel.value, period: 'ytd'});
+});
 dash.draw('periodSelect', (sel) => {
   const d = dash.data('brandMonth');
-  const months = d.status === 'ok' ? [...new Set(d.data.map((r) => r.month))].sort().filter((m) => m.startsWith('2026')) : [];
-  const opts = [new Option(window.csPeriodLabel('ytd', months) + ' (с начала года)', 'ytd')];
+  const yr = String(dash.params().year || '2026');
+  const all = d.status === 'ok' ? [...new Set(d.data.map((r) => r.month))].sort() : [];
+  const months = all.filter((m) => m.startsWith(yr));
+  const opts = [new Option(window.csPeriodLabel('ytd', all, yr) + (months.length === 12 ? '' : ' (с начала года)'), 'ytd')];
   ['q1', 'q2', 'q3', 'q4'].forEach((q) => {
     const n = Number(q[1]);
-    if (months.some((m) => Math.ceil(Number(m.slice(5)) / 3) === n)) opts.push(new Option(window.csPeriodLabel(q, months), q));
+    if (months.some((m) => Math.ceil(Number(m.slice(5)) / 3) === n)) opts.push(new Option(window.csPeriodLabel(q, all, yr), q));
   });
-  months.slice().reverse().forEach((m) => opts.push(new Option(window.csPeriodLabel(m, months), m)));
+  months.slice().reverse().forEach((m) => opts.push(new Option(window.csPeriodLabel(m, all, yr), m)));
   sel.replaceChildren(...opts);
   sel.value = dash.params().period || 'ytd';
   sel.onchange = () => dash.setParams({period: sel.value});
@@ -550,7 +568,7 @@ dash.draw('periodSelect', (sel) => {
 dash.draw('brandSelect', (sel) => {
   const d = dash.data('brandMonth');
   const by = new Map();
-  if (d.status === 'ok') d.data.filter((r) => r.month.startsWith('2026') && r.status !== 'прочие').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.total) || 0)));
+  if (d.status === 'ok') d.data.filter((r) => r.month.startsWith(String(dash.params().year || '2026')) && r.status !== 'прочие').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.total) || 0)));
   const brands = [...by].sort((a, b) => b[1] - a[1]).map(([b]) => b);
   sel.replaceChildren(new Option('Все бренды', ''), ...brands.map((b) => new Option(b, b)));
   sel.value = dash.params().brand || '';
@@ -594,10 +612,10 @@ dash.draw('excluded', (el) => {
   const d = dash.data('brandMonth');
   if (d.status !== 'ok') { el.textContent = '—'; return; }
   const months = [...new Set(d.data.map((r) => r.month))].sort();
-  const last = months.filter((m) => m.startsWith('2026')).pop();
+  const yr = String(dash.params().year || '2026');
   const p = dash.params().period || 'ytd';
   const qs = {q1: ['01','02','03'], q2: ['04','05','06'], q3: ['07','08','09'], q4: ['10','11','12']};
-  const cur = p === 'ytd' ? months.filter((m) => m.startsWith('2026') && m <= last) : qs[p] ? qs[p].map((m) => '2026-' + m) : [p];
+  const cur = p === 'ytd' ? months.filter((m) => m.startsWith(yr)) : qs[p] ? qs[p].map((m) => yr + '-' + m) : [p];
   const by = new Map(), st = new Map();
   d.data.filter((r) => cur.includes(r.month) && r.status !== 'прочие').forEach((r) => { by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.total) || 0)); st.set(r.brand, r.status); });
   const top = [...by].sort((a, b) => b[1] - a[1]);
@@ -613,7 +631,7 @@ dash.draw('fuelChart', (el) => {
   el.classList.remove('dash-skeleton');
   if (d.status !== 'ok' || !d.data || !d.data.length) {
     const p = document.createElement('p'); p.className = 'cs-note';
-    p.textContent = d.status === 'error' ? 'Данные не загрузились.' : 'Нет продаж за 2026 год.';
+    p.textContent = d.status === 'error' ? 'Данные не загрузились.' : 'Нет продаж за выбранный год.';
     el.appendChild(p); return;
   }
   const rows = d.data;
@@ -623,7 +641,7 @@ dash.draw('fuelChart', (el) => {
   const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total) * 1.1 || 1]).nice().range([H - m.b, m.t]);
   const short = (m2) => window.csMonthNames[Number(m2.slice(5)) - 1].slice(0, 3);
   const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
-    .attr('aria-label', 'Столбчатая диаграмма продаж по месяцам 2026 года: ICE, Hybrid и EV, с итогом над каждым столбцом');
+    .attr('aria-label', 'Столбчатая диаграмма продаж по месяцам выбранного года: ICE, Hybrid и EV, с итогом над каждым столбцом');
   const ticks = y.ticks(5);
   svg.append('g').selectAll('line').data(ticks).join('line')
     .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t))
