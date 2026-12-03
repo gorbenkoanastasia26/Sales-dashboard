@@ -63,6 +63,8 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .cs-t .cs-rk{color:var(--color-fg-muted);width:1.5em}
 .cs-t .cs-bc{width:26%;min-width:56px}
 .cs-t tr.cs-sel td{background:var(--color-border-line);font-weight:var(--cds-font-weight-medium)}
+.cs-t tr.cs-pi td{background:rgba(237,161,0,.12)}
+.cs-pi-tag{margin-left:8px;padding:1px 6px;border-radius:4px;font-size:11px;background:rgba(237,161,0,.22);color:var(--color-warn);white-space:nowrap}
 .cs-bar{height:6px;border-radius:3px}
 .cs-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
 .cs-tables .cs-card{min-height:200px}
@@ -388,8 +390,11 @@ dash.calc('hybridLeaders', {
     const by = new Map();
     if (sel) modelMonth.filter((r) => cur.includes(r.month) && r.brand === sel).forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.hybrid) || 0)));
     else brandMonth.filter((r) => cur.includes(r.month) && r.status !== 'прочие').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.hybrid) || 0)));
+    const st = new Map();
+    modelMonth.forEach((r) => st.set(r.model, r.status));
+    brandMonth.forEach((r) => st.set(r.brand, r.status));
     return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
-      .map(([name, sales], i) => ({rank: i + 1, name, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null}));
+      .map(([name, sales], i) => ({rank: i + 1, name, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null, pi: st.get(name) === 'параллельный импорт'}));
   }
 });
 dash.calc('evLeaders', {
@@ -408,8 +413,11 @@ dash.calc('evLeaders', {
     const by = new Map();
     if (sel) modelMonth.filter((r) => cur.includes(r.month) && r.brand === sel).forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.ev) || 0)));
     else brandMonth.filter((r) => cur.includes(r.month) && r.status !== 'прочие').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.ev) || 0)));
+    const st = new Map();
+    modelMonth.forEach((r) => st.set(r.model, r.status));
+    brandMonth.forEach((r) => st.set(r.brand, r.status));
     return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
-      .map(([name, sales], i) => ({rank: i + 1, name, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null}));
+      .map(([name, sales], i) => ({rank: i + 1, name, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null, pi: st.get(name) === 'параллельный импорт'}));
   }
 });
 dash.calc('monthlyFuel', {
@@ -442,8 +450,11 @@ dash.calc('hybridModels', {
     const by = new Map();
     modelMonth.filter((r) => cur.includes(r.month) && (sel ? r.brand === sel : r.status !== 'прочие'))
       .forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.hybrid) || 0)));
+    const st = new Map();
+    modelMonth.forEach((r) => st.set(r.model, r.status));
+    brandMonth.forEach((r) => st.set(r.brand, r.status));
     return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
-      .map(([model, sales], i) => ({rank: i + 1, model, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null}));
+      .map(([model, sales], i) => ({rank: i + 1, model, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null, pi: st.get(model) === 'параллельный импорт'}));
   }
 });
 dash.calc('evModels', {
@@ -460,8 +471,11 @@ dash.calc('evModels', {
     const by = new Map();
     modelMonth.filter((r) => cur.includes(r.month) && (sel ? r.brand === sel : r.status !== 'прочие'))
       .forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.ev) || 0)));
+    const st = new Map();
+    modelMonth.forEach((r) => st.set(r.model, r.status));
+    brandMonth.forEach((r) => st.set(r.brand, r.status));
     return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
-      .map(([model, sales], i) => ({rank: i + 1, model, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null}));
+      .map(([model, sales], i) => ({rank: i + 1, model, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null, pi: st.get(model) === 'параллельный импорт'}));
   }
 });
 window.csFmt = (() => {
@@ -535,8 +549,8 @@ dash.draw('leadPeriod', (el) => {
   el.textContent = window.csPeriodLabel(dash.params().period, months, dash.params().year);
 });
 dash.draw('modelsSub', (el) => { el.textContent = brandName() ? 'Модели бренда ' + brandName() + '. Доля — от всего рынка.' : 'Модели всех марок, включая параллельный импорт. Доля — от всего рынка.'; });
-dash.draw('hySub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке.' : 'Все марки, включая параллельный импорт. Доля — от всех гибридов на рынке.'; });
-dash.draw('evSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке.' : 'Все марки, включая параллельный импорт. Доля — от всех электромобилей на рынке.'; });
+dash.draw('hySub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке. Оранжевым выделен параллельный импорт.' : 'Все марки, включая параллельный импорт. Доля — от всех гибридов на рынке. Оранжевым выделен параллельный импорт.'; });
+dash.draw('evSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке. Оранжевым выделен параллельный импорт.' : 'Все марки, включая параллельный импорт. Доля — от всех электромобилей на рынке. Оранжевым выделен параллельный импорт.'; });
 
 function leadDraw(field, fmt) {
   return (el) => {
@@ -619,7 +633,12 @@ function tableDraw(id, nameKey, emptyText) {
       tr.dataset.key = encodeURIComponent(r[nameKey]);
       if (r.selected) tr.className = 'cs-sel';
       const rk = tr.insertCell(); rk.className = 'cs-rk'; rk.textContent = r.rank;
-      tr.insertCell().textContent = r[nameKey];
+      const nc = tr.insertCell(); nc.textContent = r[nameKey];
+      if (r.pi) {
+        tr.classList.add('cs-pi');
+        const tag = document.createElement('span'); tag.className = 'cs-pi-tag'; tag.textContent = 'пар. импорт';
+        nc.appendChild(tag);
+      }
       const s = tr.insertCell(); s.className = 'cs-n'; s.textContent = F.int(r.sales);
       const sh = tr.insertCell(); sh.className = 'cs-n'; sh.textContent = r.share == null ? '—' : F.pct(r.share);
       const bc = tr.insertCell(); bc.className = 'cs-bc';
@@ -635,8 +654,8 @@ dash.draw('hybridRows', tableDraw('hybridLeaders', 'name', 'Гибридов з�
 dash.draw('evRows', tableDraw('evLeaders', 'name', 'Электромобилей за период не продавалось.'));
 dash.draw('hybridModelRows', tableDraw('hybridModels', 'model', 'Гибридов за период не продавалось.'));
 dash.draw('evModelRows', tableDraw('evModels', 'model', 'Электромобилей за период не продавалось.'));
-dash.draw('hyModelsSub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке.' : 'Модели всех марок, включая параллельный импорт. Доля — от всех гибридов на рынке.'; });
-dash.draw('evModelsSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке.' : 'Модели всех марок, включая параллельный импорт. Доля — от всех электромобилей на рынке.'; });
+dash.draw('hyModelsSub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке. Оранжевым выделен параллельный импорт.' : 'Модели всех марок, включая параллельный импорт. Доля — от всех гибридов на рынке. Оранжевым выделен параллельный импорт.'; });
+dash.draw('evModelsSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке. Оранжевым выделен параллельный импорт.' : 'Модели всех марок, включая параллельный импорт. Доля — от всех электромобилей на рынке. Оранжевым выделен параллельный импорт.'; });
 
 dash.draw('excluded', (el) => {
   const d = dash.data('brandMonth');
