@@ -36,6 +36,8 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .cs-lead{color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 0;max-width:60em}
 .cs-lead b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
 .cs-filters{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:flex-end}
+.cs-brand-input{min-width:240px}
+.cs-brand-err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
 .cs-filters label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);min-width:200px}
 .cs-sec{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-sm) 0 0}
 .cs-secsub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:2px 0 0}
@@ -88,7 +90,9 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
       <select class="dash-select" data-draw="periodSelect" aria-label="Период" data-source="brandMonth"></select>
     </label>
     <label>Бренд
-      <select class="dash-select" data-draw="brandSelect" aria-label="Бренд" data-source="brandMonth"></select>
+      <input type="search" class="dash-select cs-brand-input" list="cs-brand-list" placeholder="Все бренды — введите название" aria-label="Бренд: введите название" autocomplete="off" data-source="brandMonth">
+      <datalist id="cs-brand-list" data-draw="brandOptions" data-source="brandMonth"></datalist>
+      <span class="cs-brand-err" hidden>Такого бренда нет в списке</span>
     </label>
   </section>
 
@@ -566,14 +570,39 @@ dash.draw('periodSelect', (sel) => {
   sel.value = dash.params().period || 'ytd';
   sel.onchange = () => dash.setParams({period: sel.value});
 });
-dash.draw('brandSelect', (sel) => {
+dash.draw('brandOptions', (dl) => {
   const d = dash.data('brandMonth');
-  const by = new Map();
-  if (d.status === 'ok') d.data.filter((r) => r.month.startsWith(String(dash.params().year || '2026')) && r.status !== 'прочие').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.total) || 0)));
-  const brands = [...by].sort((a, b) => b[1] - a[1]).map(([b]) => b);
-  sel.replaceChildren(new Option('Все бренды', ''), ...brands.map((b) => new Option(b, b)));
-  sel.value = dash.params().brand || '';
-  sel.onchange = () => dash.setParams({brand: sel.value});
+  const yr = String(dash.params().year || '2026');
+  const set = new Set();
+  if (d.status === 'ok') d.data.forEach((r) => { if (r.month.startsWith(yr) && r.status !== 'прочие') set.add(r.brand); });
+  const brands = [...set].sort((a, b) => a.localeCompare(b, 'ru', {sensitivity: 'base'}));
+  dl.replaceChildren(...brands.map((b) => new Option(b, b)));
+});
+document.querySelectorAll('.cs-brand-input').forEach((inp) => {
+  const err = () => inp.closest('label') && inp.closest('label').querySelector('.cs-brand-err');
+  const apply = (final) => {
+    const v = inp.value.trim().toLowerCase();
+    const e = err();
+    if (!v) { if (e) e.hidden = true; if (dash.params().brand) dash.setParams({brand: ''}); return; }
+    const names = [...document.querySelectorAll('#cs-brand-list option')].map((o) => o.value);
+    let hit = names.find((n) => n.toLowerCase() === v);
+    if (!hit && final) {
+      const part = names.filter((n) => n.toLowerCase().includes(v));
+      if (part.length === 1) hit = part[0];
+    }
+    if (hit) {
+      if (e) e.hidden = true;
+      if (final) inp.value = hit;
+      if (hit !== dash.params().brand) dash.setParams({brand: hit});
+    } else if (final && e) e.hidden = false;
+  };
+  inp.addEventListener('input', () => apply(false));
+  inp.addEventListener('change', () => apply(true));
+  inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); apply(true); } });
+});
+dash.onData(() => {
+  const b = dash.params().brand || '';
+  document.querySelectorAll('.cs-brand-input').forEach((inp) => { if (document.activeElement !== inp) inp.value = b; });
 });
 
 function tableDraw(id, nameKey, emptyText) {
