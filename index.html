@@ -63,8 +63,8 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .cs-t .cs-rk{color:var(--color-fg-muted);width:1.5em}
 .cs-t .cs-bc{width:26%;min-width:56px}
 .cs-t tr.cs-sel td{background:var(--color-border-line);font-weight:var(--cds-font-weight-medium)}
-.cs-t tr.cs-pi td{background:rgba(237,161,0,.12)}
-.cs-pi-tag{margin-left:8px;padding:1px 6px;border-radius:4px;font-size:11px;background:rgba(237,161,0,.22);color:var(--color-warn);white-space:nowrap}
+.cs-t tr.cs-pi td{background:rgba(128,128,128,.09)}
+.cs-pi-tag{margin-left:8px;padding:1px 6px;border-radius:4px;font-size:11px;background:rgba(128,128,128,.18);color:var(--color-fg-muted);white-space:nowrap}
 .cs-bar{height:6px;border-radius:3px}
 .cs-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
 .cs-tables .cs-card{min-height:200px}
@@ -549,8 +549,8 @@ dash.draw('leadPeriod', (el) => {
   el.textContent = window.csPeriodLabel(dash.params().period, months, dash.params().year);
 });
 dash.draw('modelsSub', (el) => { el.textContent = brandName() ? 'Модели бренда ' + brandName() + '. Доля — от всего рынка.' : 'Модели всех марок, включая параллельный импорт. Доля — от всего рынка.'; });
-dash.draw('hySub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке. Оранжевым выделен параллельный импорт.' : 'Все марки, включая параллельный импорт. Доля — от всех гибридов на рынке. Оранжевым выделен параллельный импорт.'; });
-dash.draw('evSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке. Оранжевым выделен параллельный импорт.' : 'Все марки, включая параллельный импорт. Доля — от всех электромобилей на рынке. Оранжевым выделен параллельный импорт.'; });
+dash.draw('hySub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке. Серым выделен параллельный импорт.' : 'Все марки, включая параллельный импорт. Доля — от всех гибридов на рынке. Серым выделен параллельный импорт.'; });
+dash.draw('evSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке. Серым выделен параллельный импорт.' : 'Все марки, включая параллельный импорт. Доля — от всех электромобилей на рынке. Серым выделен параллельный импорт.'; });
 
 function leadDraw(field, fmt) {
   return (el) => {
@@ -654,8 +654,8 @@ dash.draw('hybridRows', tableDraw('hybridLeaders', 'name', 'Гибридов з�
 dash.draw('evRows', tableDraw('evLeaders', 'name', 'Электромобилей за период не продавалось.'));
 dash.draw('hybridModelRows', tableDraw('hybridModels', 'model', 'Гибридов за период не продавалось.'));
 dash.draw('evModelRows', tableDraw('evModels', 'model', 'Электромобилей за период не продавалось.'));
-dash.draw('hyModelsSub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке. Оранжевым выделен параллельный импорт.' : 'Модели всех марок, включая параллельный импорт. Доля — от всех гибридов на рынке. Оранжевым выделен параллельный импорт.'; });
-dash.draw('evModelsSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке. Оранжевым выделен параллельный импорт.' : 'Модели всех марок, включая параллельный импорт. Доля — от всех электромобилей на рынке. Оранжевым выделен параллельный импорт.'; });
+dash.draw('hyModelsSub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке. Серым выделен параллельный импорт.' : 'Модели всех марок, включая параллельный импорт. Доля — от всех гибридов на рынке. Серым выделен параллельный импорт.'; });
+dash.draw('evModelsSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке. Серым выделен параллельный импорт.' : 'Модели всех марок, включая параллельный импорт. Доля — от всех электромобилей на рынке. Серым выделен параллельный импорт.'; });
 
 dash.draw('excluded', (el) => {
   const d = dash.data('brandMonth');
