@@ -193,18 +193,6 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
         </table>
       </div>
     </div>
-    <div class="cs-card" id="ev-leaders">
-      <h3 class="cs-h">Электромобили</h3>
-      <p class="cs-sub" data-draw="evSub">—</p>
-      <div class="cs-scroll">
-        <table class="cs-t" data-source="evLeaders" data-row-key="name">
-          <thead><tr><th>#</th><th data-field="name">Название</th><th class="cs-n" data-field="sales">Электро, шт.</th><th class="cs-n" data-field="share">Доля сегмента</th><th class="cs-bc" aria-hidden="true"></th></tr></thead>
-          <tbody data-draw="evRows"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-  <section class="cs-tables">
     <div class="cs-card" id="hybrid-models">
       <h3 class="cs-h">Гибриды · топ-10 моделей</h3>
       <p class="cs-sub" data-draw="hyModelsSub">—</p>
@@ -212,6 +200,18 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
         <table class="cs-t" data-source="hybridModels" data-row-key="model">
           <thead><tr><th>#</th><th data-field="model">Модель</th><th class="cs-n" data-field="sales">Гибриды, шт.</th><th class="cs-n" data-field="share">Доля сегмента</th><th class="cs-bc" aria-hidden="true"></th></tr></thead>
           <tbody data-draw="hybridModelRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="cs-tables">
+    <div class="cs-card" id="ev-leaders">
+      <h3 class="cs-h">Электромобили</h3>
+      <p class="cs-sub" data-draw="evSub">—</p>
+      <div class="cs-scroll">
+        <table class="cs-t" data-source="evLeaders" data-row-key="name">
+          <thead><tr><th>#</th><th data-field="name">Название</th><th class="cs-n" data-field="sales">Электро, шт.</th><th class="cs-n" data-field="share">Доля сегмента</th><th class="cs-bc" aria-hidden="true"></th></tr></thead>
+          <tbody data-draw="evRows"></tbody>
         </table>
       </div>
     </div>
