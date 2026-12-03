@@ -46,6 +46,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .cs-dot{width:10px;height:10px;border-radius:2px;flex:none}
 .cs-kv{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums lining-nums;margin:6px 0 4px;white-space:nowrap}
 .cs-ks{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums;line-height:1.6}
+.cs-kvs{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
 .cs-ks b{font-weight:var(--cds-font-weight-medium);color:var(--color-fg)}
 .cs-up{color:var(--color-ok)}.cs-down{color:var(--color-bad)}
 .cs-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md)}
@@ -103,18 +104,18 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
     </div>
     <div class="cs-card" id="kpi-petrol">
       <div class="cs-kl"><span class="cs-dot" style="background:#2a78d6"></span>ICE</div>
-      <div class="cs-kv dash-skeleton" data-draw="kv" data-source="kpi" data-field="value" data-where="cat=ICE">—</div>
-      <div class="cs-ks"><b data-draw="ks" data-source="kpi" data-field="share" data-where="cat=ICE">—</b> · <span data-draw="kc" data-source="kpi" data-field="change" data-where="cat=ICE">—</span></div>
+      <div class="cs-kv"><span class="dash-skeleton" data-draw="kv" data-source="kpi" data-field="value" data-where="cat=ICE">—</span> <span class="cs-kvs">(<span data-draw="ks" data-source="kpi" data-field="share" data-where="cat=ICE">—</span>)</span></div>
+      <div class="cs-ks"><span data-draw="kc" data-source="kpi" data-field="change" data-where="cat=ICE">—</span></div>
     </div>
     <div class="cs-card" id="kpi-hybrid">
       <div class="cs-kl"><span class="cs-dot" style="background:#1baf7a"></span>Hybrid</div>
-      <div class="cs-kv dash-skeleton" data-draw="kv" data-source="kpi" data-field="value" data-where="cat=Hybrid">—</div>
-      <div class="cs-ks"><b data-draw="ks" data-source="kpi" data-field="share" data-where="cat=Hybrid">—</b> · <span data-draw="kc" data-source="kpi" data-field="change" data-where="cat=Hybrid">—</span></div>
+      <div class="cs-kv"><span class="dash-skeleton" data-draw="kv" data-source="kpi" data-field="value" data-where="cat=Hybrid">—</span> <span class="cs-kvs">(<span data-draw="ks" data-source="kpi" data-field="share" data-where="cat=Hybrid">—</span>)</span></div>
+      <div class="cs-ks"><span data-draw="kc" data-source="kpi" data-field="change" data-where="cat=Hybrid">—</span></div>
     </div>
     <div class="cs-card" id="kpi-ev">
       <div class="cs-kl"><span class="cs-dot" style="background:#eda100"></span>EV</div>
-      <div class="cs-kv dash-skeleton" data-draw="kv" data-source="kpi" data-field="value" data-where="cat=EV">—</div>
-      <div class="cs-ks"><b data-draw="ks" data-source="kpi" data-field="share" data-where="cat=EV">—</b> · <span data-draw="kc" data-source="kpi" data-field="change" data-where="cat=EV">—</span></div>
+      <div class="cs-kv"><span class="dash-skeleton" data-draw="kv" data-source="kpi" data-field="value" data-where="cat=EV">—</span> <span class="cs-kvs">(<span data-draw="ks" data-source="kpi" data-field="share" data-where="cat=EV">—</span>)</span></div>
+      <div class="cs-ks"><span data-draw="kc" data-source="kpi" data-field="change" data-where="cat=EV">—</span></div>
     </div>
   </section>
 
