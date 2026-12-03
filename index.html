@@ -79,7 +79,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 <div class="cs-wrap" lang="ru" data-read>
   <header id="header">
     <h1 class="cs-title">Продажи новых автомобилей в России · <span data-draw="yearTitle">—</span></h1>
-    <p class="cs-lead"><span data-draw="leadPeriod">—</span>: <span data-draw="leadScope">—</span> — <b data-draw="leadTotal" data-source="kpi" data-field="value" data-where="cat=Total" class="dash-skeleton">—</b> шт., <b data-draw="leadChg" data-source="kpi" data-field="change" data-where="cat=Total" class="dash-skeleton">—</b> к тому же периоду прошлого года.<span class="cs-allonly"> Лидер среди официальных марок — <b data-draw="leadBrand" data-source="topBrands" data-field="brand" data-row="0">—</b> с долей рынка <b data-draw="leadShare" data-source="topBrands" data-field="share" data-row="0">—</b>.</span></p>
+    <p class="cs-lead"><span data-draw="leadPeriod">—</span>: <span data-draw="leadScope">—</span> — <b data-draw="leadTotal" data-source="kpi" data-field="value" data-where="cat=Total" class="dash-skeleton">—</b> шт., <b data-draw="leadChg" data-source="kpi" data-field="change" data-where="cat=Total" class="dash-skeleton">—</b> к тому же периоду прошлого года.<span class="cs-allonly"> Лидер рынка — <b data-draw="leadBrand" data-source="topBrands" data-field="brand" data-row="0">—</b> с долей рынка <b data-draw="leadShare" data-source="topBrands" data-field="share" data-row="0">—</b>.</span></p>
   </header>
 
   <section class="cs-filters" id="filters">
@@ -161,7 +161,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
   <section class="cs-tables">
     <div class="cs-card" id="top-brands">
       <h3 class="cs-h">Топ-10 брендов</h3>
-      <p class="cs-sub">Официально представленные марки. Доля — от всего рынка.</p>
+      <p class="cs-sub">Все марки, включая параллельный импорт. Доля — от всего рынка.</p>
       <div class="cs-scroll">
         <table class="cs-t" data-source="topBrands" data-row-key="brand">
           <thead><tr><th>#</th><th data-field="brand">Бренд</th><th class="cs-n" data-field="sales">Продажи, шт.</th><th class="cs-n" data-field="share">Доля рынка</th><th class="cs-bc" aria-hidden="true"></th></tr></thead>
@@ -227,7 +227,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
     </div>
   </section>
 
-  <p class="cs-note" id="note">В рейтинги брендов и лидеров не входят марки, которые официально приостановили поставки в Россию или продаются только через параллельный импорт. За выбранный период в первую десятку попали бы: <span data-draw="excluded" data-source="brandMonth">—</span>. При выборе бренда таблицы моделей и лидеров показывают модели этого бренда. ICE — бензиновые, дизельные и газовые автомобили. Источник: WebMIS, регистрации новых легковых и коммерческих автомобилей, Россия.</p>
+  <p class="cs-note" id="note">Рейтинги включают все марки, в том числе продающиеся через параллельный импорт. Сборная строка WebMIS «Другие бренды» в рейтинги не входит. При выборе бренда таблицы моделей и лидеров показывают модели этого бренда. ICE — бензиновые, дизельные и газовые автомобили. Источник: WebMIS, регистрации новых легковых и коммерческих автомобилей, Россия.</p>
 </div>
 
 <p class="cs-foot">Снимок данных WebMIS: январь 2022 – октябрь 2026. Обновлено 2 декабря 2026.</p>
@@ -331,8 +331,8 @@ dash.calc('lastMonth', {
   }
 });
 dash.calc('topBrands', {
-  title: 'Топ-10 официальных брендов за период',
-  description: 'Десять крупнейших официально представленных марок за выбранный период и их доля во всём рынке. Выбранный бренд, если он не в десятке, добавлен строкой ниже.',
+  title: 'Топ-10 брендов за период',
+  description: 'Десять крупнейших марок (включая параллельный импорт) за выбранный период и их доля во всём рынке. Выбранный бренд, если он не в десятке, добавлен строкой ниже.',
   inputs: ['brandMonth'],
   fn: (brandMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
@@ -345,7 +345,7 @@ dash.calc('topBrands', {
     const rows = brandMonth.filter((r) => cur.includes(r.month));
     const market = rows.reduce((s, r) => s + (Number(r.total) || 0), 0);
     const by = new Map();
-    rows.filter((r) => r.status === 'официальный').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.total) || 0)));
+    rows.filter((r) => r.status !== 'прочие').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.total) || 0)));
     const ranked = [...by].sort((a, b) => b[1] - a[1]).map(([brand, sales], i) => ({rank: i + 1, brand, sales, share: Math.round(sales / market * 1000) / 10, selected: brand === sel}));
     const top = ranked.slice(0, 10);
     const extra = ranked.find((r) => r.selected && r.rank > 10);
@@ -354,7 +354,7 @@ dash.calc('topBrands', {
 });
 dash.calc('topModels', {
   title: 'Топ-10 моделей за период',
-  description: 'Без выбора бренда — десять самых продаваемых моделей официальных марок; с выбранным брендом — десять его моделей. Доля — от всего рынка.',
+  description: 'Без выбора бренда — десять самых продаваемых моделей всех марок; с выбранным брендом — десять его моделей. Доля — от всего рынка.',
   inputs: ['modelMonth', 'brandMonth'],
   fn: (modelMonth, brandMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
@@ -366,7 +366,7 @@ dash.calc('topModels', {
     const sel = dash.params().brand || '';
     const market = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.total) || 0), 0);
     const by = new Map();
-    modelMonth.filter((r) => cur.includes(r.month) && (sel ? r.brand === sel : r.status === 'официальный'))
+    modelMonth.filter((r) => cur.includes(r.month) && (sel ? r.brand === sel : r.status !== 'прочие'))
       .forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.total) || 0)));
     return [...by].sort((a, b) => b[1] - a[1]).slice(0, 10)
       .map(([model, sales], i) => ({rank: i + 1, model, sales, share: Math.round(sales / market * 1000) / 10}));
@@ -374,7 +374,7 @@ dash.calc('topModels', {
 });
 dash.calc('hybridLeaders', {
   title: 'Лидеры в гибридах за период',
-  description: 'Без выбора бренда — десять официальных марок с наибольшими продажами гибридов; с выбранным брендом — его гибридные модели. Доля — от всех гибридов на рынке.',
+  description: 'Без выбора бренда — десять марок с наибольшими продажами гибридов; с выбранным брендом — его гибридные модели. Доля — от всех гибридов на рынке.',
   inputs: ['modelMonth', 'brandMonth'],
   fn: (modelMonth, brandMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
@@ -387,14 +387,14 @@ dash.calc('hybridLeaders', {
     const seg = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.hybrid) || 0), 0);
     const by = new Map();
     if (sel) modelMonth.filter((r) => cur.includes(r.month) && r.brand === sel).forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.hybrid) || 0)));
-    else brandMonth.filter((r) => cur.includes(r.month) && r.status === 'официальный').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.hybrid) || 0)));
+    else brandMonth.filter((r) => cur.includes(r.month) && r.status !== 'прочие').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.hybrid) || 0)));
     return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
       .map(([name, sales], i) => ({rank: i + 1, name, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null}));
   }
 });
 dash.calc('evLeaders', {
   title: 'Лидеры в электромобилях за период',
-  description: 'Без выбора бренда — десять официальных марок с наибольшими продажами электромобилей; с выбранным брендом — его электрические модели. Доля — от всех электромобилей на рынке.',
+  description: 'Без выбора бренда — десять марок с наибольшими продажами электромобилей; с выбранным брендом — его электрические модели. Доля — от всех электромобилей на рынке.',
   inputs: ['modelMonth', 'brandMonth'],
   fn: (modelMonth, brandMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
@@ -407,7 +407,7 @@ dash.calc('evLeaders', {
     const seg = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.ev) || 0), 0);
     const by = new Map();
     if (sel) modelMonth.filter((r) => cur.includes(r.month) && r.brand === sel).forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.ev) || 0)));
-    else brandMonth.filter((r) => cur.includes(r.month) && r.status === 'официальный').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.ev) || 0)));
+    else brandMonth.filter((r) => cur.includes(r.month) && r.status !== 'прочие').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.ev) || 0)));
     return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
       .map(([name, sales], i) => ({rank: i + 1, name, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null}));
   }
@@ -440,7 +440,7 @@ dash.calc('hybridModels', {
     const sel = dash.params().brand || '';
     const seg = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.hybrid) || 0), 0);
     const by = new Map();
-    modelMonth.filter((r) => cur.includes(r.month) && (sel ? r.brand === sel : r.status === 'официальный'))
+    modelMonth.filter((r) => cur.includes(r.month) && (sel ? r.brand === sel : r.status !== 'прочие'))
       .forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.hybrid) || 0)));
     return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
       .map(([model, sales], i) => ({rank: i + 1, model, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null}));
@@ -458,7 +458,7 @@ dash.calc('evModels', {
     const sel = dash.params().brand || '';
     const seg = brandMonth.filter((r) => cur.includes(r.month)).reduce((s, r) => s + (Number(r.ev) || 0), 0);
     const by = new Map();
-    modelMonth.filter((r) => cur.includes(r.month) && (sel ? r.brand === sel : r.status === 'официальный'))
+    modelMonth.filter((r) => cur.includes(r.month) && (sel ? r.brand === sel : r.status !== 'прочие'))
       .forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.ev) || 0)));
     return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
       .map(([model, sales], i) => ({rank: i + 1, model, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null}));
@@ -534,9 +534,9 @@ dash.draw('leadPeriod', (el) => {
   const months = d.status === 'ok' ? [...new Set(d.data.map((r) => r.month))].sort() : [];
   el.textContent = window.csPeriodLabel(dash.params().period, months, dash.params().year);
 });
-dash.draw('modelsSub', (el) => { el.textContent = brandName() ? 'Модели бренда ' + brandName() + '. Доля — от всего рынка.' : 'Модели официально представленных марок. Доля — от всего рынка.'; });
-dash.draw('hySub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке.' : 'Официальные марки. Доля — от всех гибридов на рынке.'; });
-dash.draw('evSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке.' : 'Официальные марки. Доля — от всех электромобилей на рынке.'; });
+dash.draw('modelsSub', (el) => { el.textContent = brandName() ? 'Модели бренда ' + brandName() + '. Доля — от всего рынка.' : 'Модели всех марок, включая параллельный импорт. Доля — от всего рынка.'; });
+dash.draw('hySub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке.' : 'Все марки, включая параллельный импорт. Доля — от всех гибридов на рынке.'; });
+dash.draw('evSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке.' : 'Все марки, включая параллельный импорт. Доля — от всех электромобилей на рынке.'; });
 
 function leadDraw(field, fmt) {
   return (el) => {
@@ -635,8 +635,8 @@ dash.draw('hybridRows', tableDraw('hybridLeaders', 'name', 'Гибридов з�
 dash.draw('evRows', tableDraw('evLeaders', 'name', 'Электромобилей за период не продавалось.'));
 dash.draw('hybridModelRows', tableDraw('hybridModels', 'model', 'Гибридов за период не продавалось.'));
 dash.draw('evModelRows', tableDraw('evModels', 'model', 'Электромобилей за период не продавалось.'));
-dash.draw('hyModelsSub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке.' : 'Модели официальных марок. Доля — от всех гибридов на рынке.'; });
-dash.draw('evModelsSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке.' : 'Модели официальных марок. Доля — от всех электромобилей на рынке.'; });
+dash.draw('hyModelsSub', (el) => { el.textContent = brandName() ? 'Гибридные модели ' + brandName() + '. Доля — от всех гибридов на рынке.' : 'Модели всех марок, включая параллельный импорт. Доля — от всех гибридов на рынке.'; });
+dash.draw('evModelsSub', (el) => { el.textContent = brandName() ? 'Электромобили ' + brandName() + '. Доля — от всех электромобилей на рынке.' : 'Модели всех марок, включая параллельный импорт. Доля — от всех электромобилей на рынке.'; });
 
 dash.draw('excluded', (el) => {
   const d = dash.data('brandMonth');
