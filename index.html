@@ -65,6 +65,20 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .cs-t tr.cs-sel td{background:var(--color-border-line);font-weight:var(--cds-font-weight-medium)}
 .cs-t tr.cs-pi td{background:rgba(128,128,128,.09)}
 .cs-pi-tag{margin-left:8px;padding:1px 6px;border-radius:4px;font-size:11px;background:rgba(128,128,128,.18);color:var(--color-fg-muted);white-space:nowrap}
+.cs-yoy{padding:0}
+.cs-yoy > summary{list-style:none;cursor:pointer;padding:var(--cds-pad-lg);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cs-yoy > summary::-webkit-details-marker{display:none}
+.cs-yoy > summary::before{content:'▸';color:var(--color-fg-muted);font-size:14px;width:12px}
+.cs-yoy[open] > summary::before{content:'▾'}
+.cs-yoy-hint{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cs-yoy-body{padding:0 var(--cds-pad-lg) var(--cds-pad-lg)}
+.cs-yoy-ctrl{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:flex-end;margin-bottom:var(--cds-gap-sm)}
+.cs-yoy-ctrl label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cs-yoy-grid{display:grid;gap:12px;min-height:230px;position:relative}
+.cs-yoy-panel{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:10px 12px 4px;min-width:0}
+.cs-yoy-t{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);display:flex;gap:6px;align-items:center}
+.cs-yv{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.cs-yc{font-size:11px;font-variant-numeric:tabular-nums}
 .cs-bar{height:6px;border-radius:3px}
 .cs-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
 .cs-tables .cs-card{min-height:200px}
@@ -159,6 +173,28 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
     <div class="cs-chart" data-draw="fuelChart" data-source="monthlyFuel"></div>
   </section>
 
+  <details class="cs-card cs-yoy" id="yoy">
+    <summary><span class="cs-h">Динамика по годам: Total, ICE, Hybrid, EV</span><span class="cs-yoy-hint">нажмите, чтобы раскрыть или свернуть</span></summary>
+    <div class="cs-yoy-body">
+      <div class="cs-yoy-ctrl">
+        <label>С года
+          <select class="dash-select" data-draw="yoyFrom" aria-label="С года" data-source="brandMonth"></select>
+        </label>
+        <label>По год
+          <select class="dash-select" data-draw="yoyTo" aria-label="По год" data-source="brandMonth"></select>
+        </label>
+        <label>Сравнение
+          <select class="dash-select cs-yoy-mode" aria-label="Сравнение">
+            <option value="full">Полные годы (последний — YTD)</option>
+            <option value="same">Одинаковый период каждого года</option>
+          </select>
+        </label>
+      </div>
+      <p class="cs-sub" data-draw="yoyNote">—</p>
+      <div class="cs-yoy-grid" data-draw="yoyChart" data-source="yearly"></div>
+    </div>
+  </details>
+
   <h2 class="cs-sec" id="ratings">Рейтинги за период</h2>
   <section class="cs-tables">
     <div class="cs-card" id="top-brands">
@@ -240,7 +276,7 @@ window.dash = (() => {
   const src = {}, calcs = {}, draws = [], ons = [];
   let cache = {};
   const q = new URLSearchParams(location.hash.slice(1));
-  let params = {year: q.get('year') || '2026', period: q.get('period') || 'ytd', brand: q.get('brand') || ''};
+  let params = {year: q.get('year') || '2026', period: q.get('period') || 'ytd', brand: q.get('brand') || '', yoyFrom: '2024', yoyTo: '2026', yoyMode: 'full'};
   Object.keys(files).forEach((id) => { src[id] = {status: 'loading', data: []}; });
   function data(id) {
     if (src[id]) return src[id];
@@ -273,7 +309,10 @@ window.dash = (() => {
   return {
     data, colors: ['#2a78d6', '#eb6834', '#1baf7a'],
     calc: (id, o) => { calcs[id] = o; },
-    draw: (name, fn) => draws.push([name, fn]),
+    draw: (name, fn) => {
+      if (fn) { draws.push([name, fn]); return; }
+      draws.filter(([n]) => n === name).forEach(([n, f]) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => { try { f(el); } catch (e) { console.error(n, e); } }));
+    },
     onData: (fn) => ons.push(fn),
     params: () => ({...params}),
     setParams: (p) => {
@@ -476,6 +515,34 @@ dash.calc('evModels', {
     brandMonth.forEach((r) => st.set(r.brand, r.status));
     return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
       .map(([model, sales], i) => ({rank: i + 1, model, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null, pi: st.get(model) === 'параллельный импорт'}));
+  }
+});
+dash.calc('yearly', {
+  title: 'Продажи по годам: Total, ICE, Hybrid, EV',
+  description: 'Продажи выбранного бренда (или всего рынка) по годам в выбранном диапазоне; в режиме «одинаковый период» каждый год берётся за те же месяцы, что есть в последнем году. ICE = бензин + дизель + газ.',
+  inputs: ['brandMonth'],
+  fn: (brandMonth) => {
+    const brand = dash.params().brand || '';
+    let from = String(dash.params().yoyFrom || '2024'), to = String(dash.params().yoyTo || '2026');
+    if (from > to) [from, to] = [to, from];
+    const same = dash.params().yoyMode === 'same';
+    const months = [...new Set(brandMonth.map((r) => r.month))].sort();
+    const lastYear = months[months.length - 1].slice(0, 4);
+    const lastMs = months.filter((m) => m.startsWith(lastYear)).map((m) => m.slice(5));
+    const by = new Map();
+    brandMonth.forEach((r) => {
+      const y = r.month.slice(0, 4);
+      if (y < from || y > to || (brand && r.brand !== brand)) return;
+      if (same && !lastMs.includes(r.month.slice(5))) return;
+      const o = by.get(y) || {year: y, total: 0, ice: 0, hybrid: 0, ev: 0};
+      o.total += Number(r.total) || 0;
+      o.ice += (Number(r.petrol) || 0) + (Number(r.diesel) || 0) + (Number(r.gas) || 0);
+      o.hybrid += Number(r.hybrid) || 0;
+      o.ev += Number(r.ev) || 0;
+      by.set(y, o);
+    });
+    return [...by.values()].sort((a, b) => a.year.localeCompare(b.year))
+      .map((o) => ({...o, label: o.year + (!same && o.year === lastYear && lastMs.length < 12 ? ' YTD' : '')}));
   }
 });
 window.csFmt = (() => {
@@ -729,6 +796,99 @@ dash.draw('fuelChart', (el) => {
     })
     .on('pointerleave', () => { tip.hidden = true; });
 });
+function yoyYears(sel, key, def) {
+  const d = dash.data('brandMonth');
+  const months = d.status === 'ok' ? [...new Set(d.data.map((r) => r.month))].sort() : [];
+  const years = [...new Set(months.map((m) => m.slice(0, 4)))];
+  const last = years[years.length - 1];
+  const partial = last && months.filter((m) => m.startsWith(last)).length < 12;
+  sel.replaceChildren(...years.map((y) => new Option(y + (y === last && partial ? ' YTD' : ''), y)));
+  sel.value = String(dash.params()[key] || def);
+  sel.onchange = () => dash.setParams({[key]: sel.value});
+}
+dash.draw('yoyFrom', (sel) => yoyYears(sel, 'yoyFrom', '2024'));
+dash.draw('yoyTo', (sel) => yoyYears(sel, 'yoyTo', '2026'));
+document.querySelectorAll('.cs-yoy-mode').forEach((sel) => {
+  sel.addEventListener('change', () => dash.setParams({yoyMode: sel.value}));
+});
+document.querySelectorAll('details.cs-yoy').forEach((det) => {
+  det.addEventListener('toggle', () => { if (det.open) dash.draw('yoyChart'); });
+});
+dash.onData(() => {
+  document.querySelectorAll('.cs-yoy-mode').forEach((sel) => { sel.value = dash.params().yoyMode === 'same' ? 'same' : 'full'; });
+});
+dash.draw('yoyNote', (el) => {
+  const d = dash.data('brandMonth');
+  const months = d.status === 'ok' ? [...new Set(d.data.map((r) => r.month))].sort() : [];
+  const last = months[months.length - 1];
+  const who = brandName() ? 'Продажи ' + brandName() + '. ' : 'Весь рынок. ';
+  if (!last) { el.textContent = who; return; }
+  const ln = window.csMonthNames[Number(last.slice(5)) - 1];
+  el.textContent = who + (dash.params().yoyMode === 'same'
+    ? 'Каждый год считается за январь–' + ln + ', как в ' + last.slice(0, 4) + ' году.'
+    : 'Полные годы; ' + last.slice(0, 4) + ' — январь–' + ln + ' (YTD), поэтому его сравнение с полным прошлым годом занижено.') + ' Цветные проценты над годом — изменение к предыдущему году.';
+});
+dash.draw('yoyChart', (el) => {
+  if (!el.clientWidth) return;
+  const d = dash.data('yearly');
+  el.replaceChildren();
+  if (d.status === 'loading') { el.classList.add('dash-skeleton'); return; }
+  el.classList.remove('dash-skeleton');
+  if (d.status !== 'ok' || !d.data || !d.data.length) {
+    const p = document.createElement('p'); p.className = 'cs-note';
+    p.textContent = d.status === 'error' ? 'Данные не загрузились.' : 'Нет продаж в выбранных годах.';
+    el.appendChild(p); return;
+  }
+  const rows = d.data;
+  const W = el.clientWidth;
+  const cols = W >= 900 ? 4 : W >= 520 ? 2 : 1;
+  el.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
+  const series = [['total', 'Total', 'var(--color-fg)'], ['ice', 'ICE', '#2a78d6'], ['hybrid', 'Hybrid', '#1baf7a'], ['ev', 'EV', '#eda100']];
+  const short = (v) => v >= 1e6 ? (v / 1e6).toFixed(2).replace('.', ',') + ' млн' : v >= 1e4 ? Math.round(v / 1e3) + ' тыс.' : window.csFmt.int(v);
+  const tip = document.createElement('div'); tip.className = 'cs-tip'; tip.hidden = true;
+  series.forEach(([key, name, color]) => {
+    const panel = document.createElement('div'); panel.className = 'cs-yoy-panel';
+    const t = document.createElement('div'); t.className = 'cs-yoy-t';
+    const dot = document.createElement('span'); dot.className = 'cs-dot'; dot.style.background = color;
+    t.append(dot, document.createTextNode(name));
+    panel.appendChild(t);
+    el.appendChild(panel);
+    const pw = Math.max(panel.clientWidth - 24, 200), H = 190, m = {t: 26, r: 10, b: 24, l: 10};
+    const x = d3.scalePoint().domain(rows.map((r) => r.year)).range([m.l + 24, pw - m.r - 24]).padding(rows.length === 1 ? 0.5 : 0);
+    const y = d3.scaleLinear().domain([0, (d3.max(rows, (r) => r[key]) || 1) * 1.15]).range([H - m.b - 22, m.t]);
+    const svg = d3.select(panel).append('svg').attr('width', pw).attr('height', H).attr('role', 'img')
+      .attr('aria-label', name + ' по годам: ' + rows.map((r) => r.label + ' — ' + window.csFmt.int(r[key])).join(', '));
+    svg.append('line').attr('x1', m.l).attr('x2', pw - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.year)).y((r) => y(r[key])))
+      .style('fill', 'none').style('stroke', color).style('stroke-width', 2).style('stroke-linejoin', 'round').style('stroke-linecap', 'round');
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => 'translate(' + x(r.year) + ',0)');
+    g.append('circle').attr('cy', (r) => y(r[key])).attr('r', 4.5).style('fill', color).style('stroke', 'var(--color-panel)').style('stroke-width', 2);
+    g.append('text').attr('class', 'cs-yv').attr('y', (r) => y(r[key]) - 10).attr('text-anchor', 'middle').text((r) => short(r[key]));
+    g.append('text').attr('class', 'cs-yc').attr('y', H - m.b - 6).attr('text-anchor', 'middle')
+      .each(function (r, i) {
+        const prev = i ? rows[i - 1][key] : null;
+        const v = prev ? Math.round((r[key] / prev - 1) * 1000) / 10 : null;
+        d3.select(this).text(v == null ? '' : window.csFmt.chg(v))
+          .style('fill', v == null ? 'none' : v > 0 ? 'var(--color-ok)' : v < 0 ? 'var(--color-bad)' : 'var(--color-fg-muted)');
+      });
+    g.append('text').attr('class', 'cs-axis').attr('y', H - 4).attr('text-anchor', 'middle').text((r) => r.label)
+      .style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)');
+    g.append('rect').attr('x', -Math.max(x.step() / 2, 20)).attr('width', Math.max(x.step(), 40)).attr('y', m.t).attr('height', H - m.t)
+      .style('fill', 'transparent')
+      .on('pointerenter pointermove', (event, r) => {
+        tip.replaceChildren();
+        const h = document.createElement('b'); h.textContent = name + ' · ' + r.label; tip.appendChild(h);
+        const line = document.createElement('div'); line.textContent = window.csFmt.int(r[key]) + ' шт.'; tip.appendChild(line);
+        tip.hidden = false;
+        const [px, py] = d3.pointer(event, el);
+        tip.style.left = Math.min(Math.max(px + 12, 0), el.clientWidth - tip.offsetWidth - 4) + 'px';
+        tip.style.top = Math.max(py - 40, 0) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+  el.appendChild(tip);
+});
+
 </script>
 </div>
 </body>
