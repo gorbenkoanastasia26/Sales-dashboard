@@ -79,6 +79,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .cs-yoy-t{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);display:flex;gap:6px;align-items:center}
 .cs-yv{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
 .cs-yc{font-size:11px;font-variant-numeric:tabular-nums}
+.cs-pi-part{display:block;font-size:11px;color:var(--color-fg-muted);white-space:nowrap}
 .cs-bar{height:6px;border-radius:3px}
 .cs-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
 .cs-tables .cs-card{min-height:200px}
@@ -199,7 +200,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
   <section class="cs-tables">
     <div class="cs-card" id="top-brands">
       <h3 class="cs-h">Топ-10 брендов</h3>
-      <p class="cs-sub">Все марки, включая параллельный импорт. Доля — от всего рынка.</p>
+      <p class="cs-sub">Все марки, включая параллельный импорт. Доля — от всего рынка. Серым выделен параллельный импорт.</p>
       <div class="cs-scroll">
         <table class="cs-t" data-source="topBrands" data-row-key="brand">
           <thead><tr><th>#</th><th data-field="brand">Бренд</th><th class="cs-n" data-field="sales">Продажи, шт.</th><th class="cs-n" data-field="share">Доля рынка</th><th class="cs-bc" aria-hidden="true"></th></tr></thead>
@@ -265,7 +266,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
     </div>
   </section>
 
-  <p class="cs-note" id="note">Рейтинги включают все марки, в том числе продающиеся через параллельный импорт. Сборная строка WebMIS «Другие бренды» в рейтинги не входит. При выборе бренда таблицы моделей и лидеров показывают модели этого бренда. ICE — бензиновые, дизельные и газовые автомобили. Источник: WebMIS, регистрации новых легковых и коммерческих автомобилей, Россия.</p>
+  <p class="cs-note" id="note">Рейтинги включают все марки, в том числе продающиеся через параллельный импорт. Сборная строка WebMIS «Другие бренды» в рейтинги не входит. Статус определяется по модели: модели официальных марок, которых нет в официальной российской линейке (например, Changan Qiyuan Q05 или Geely Galaxy M7), считаются параллельным импортом; у таких марок в рейтинге брендов указано «в т.ч. пар. импорт». При выборе бренда таблицы моделей и лидеров показывают модели этого бренда. ICE — бензиновые, дизельные и газовые автомобили. Источник: WebMIS, регистрации новых легковых и коммерческих автомобилей, Россия.</p>
 </div>
 
 <p class="cs-foot">Снимок данных WebMIS: январь 2022 – октябрь 2026. Обновлено 2 декабря 2026.</p>
@@ -373,9 +374,9 @@ dash.calc('lastMonth', {
 });
 dash.calc('topBrands', {
   title: 'Топ-10 брендов за период',
-  description: 'Десять крупнейших марок (включая параллельный импорт) за выбранный период и их доля во всём рынке. Выбранный бренд, если он не в десятке, добавлен строкой ниже.',
-  inputs: ['brandMonth'],
-  fn: (brandMonth) => {
+  description: 'Десять крупнейших марок (включая параллельный импорт) за выбранный период и их доля во всём рынке. Выбранный бренд, если он не в десятке, добавлен строкой ниже. «в т.ч. пар. импорт» — продажи моделей официальной марки, которых нет в её официальной российской линейке.',
+  inputs: ['brandMonth', 'modelMonth'],
+  fn: (brandMonth, modelMonth) => {
     const months = [...new Set(brandMonth.map((r) => r.month))].sort();
     const yr = String(dash.params().year || '2026');
     const p = dash.params().period || 'ytd';
@@ -387,7 +388,10 @@ dash.calc('topBrands', {
     const market = rows.reduce((s, r) => s + (Number(r.total) || 0), 0);
     const by = new Map();
     rows.filter((r) => r.status !== 'прочие').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.total) || 0)));
-    const ranked = [...by].sort((a, b) => b[1] - a[1]).map(([brand, sales], i) => ({rank: i + 1, brand, sales, share: Math.round(sales / market * 1000) / 10, selected: brand === sel}));
+    const bst = new Map(rows.map((r) => [r.brand, r.status]));
+    const part = new Map();
+    modelMonth.forEach((r) => { if (cur.includes(r.month) && r.status === 'параллельный импорт' && bst.get(r.brand) === 'официальный') part.set(r.brand, (part.get(r.brand) || 0) + (Number(r.total) || 0)); });
+    const ranked = [...by].sort((a, b) => b[1] - a[1]).map(([brand, sales], i) => ({rank: i + 1, brand, sales, share: Math.round(sales / market * 1000) / 10, selected: brand === sel, pi: bst.get(brand) === 'параллельный импорт', piPart: part.get(brand) || 0}));
     const top = ranked.slice(0, 10);
     const extra = ranked.find((r) => r.selected && r.rank > 10);
     return extra ? [...top, extra] : top;
@@ -429,11 +433,13 @@ dash.calc('hybridLeaders', {
     const by = new Map();
     if (sel) modelMonth.filter((r) => cur.includes(r.month) && r.brand === sel).forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.hybrid) || 0)));
     else brandMonth.filter((r) => cur.includes(r.month) && r.status !== 'прочие').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.hybrid) || 0)));
+    const part = new Map();
+    if (!sel) modelMonth.forEach((r) => { if (cur.includes(r.month) && r.status === 'параллельный импорт') part.set(r.brand, (part.get(r.brand) || 0) + (Number(r.hybrid) || 0)); });
     const st = new Map();
     modelMonth.forEach((r) => st.set(r.model, r.status));
     brandMonth.forEach((r) => st.set(r.brand, r.status));
     return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
-      .map(([name, sales], i) => ({rank: i + 1, name, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null, pi: st.get(name) === 'параллельный импорт'}));
+      .map(([name, sales], i) => ({rank: i + 1, name, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null, pi: st.get(name) === 'параллельный импорт', piPart: st.get(name) === 'официальный' ? (part.get(name) || 0) : 0}));
   }
 });
 dash.calc('evLeaders', {
@@ -452,11 +458,13 @@ dash.calc('evLeaders', {
     const by = new Map();
     if (sel) modelMonth.filter((r) => cur.includes(r.month) && r.brand === sel).forEach((r) => by.set(r.model, (by.get(r.model) || 0) + (Number(r.ev) || 0)));
     else brandMonth.filter((r) => cur.includes(r.month) && r.status !== 'прочие').forEach((r) => by.set(r.brand, (by.get(r.brand) || 0) + (Number(r.ev) || 0)));
+    const part = new Map();
+    if (!sel) modelMonth.forEach((r) => { if (cur.includes(r.month) && r.status === 'параллельный импорт') part.set(r.brand, (part.get(r.brand) || 0) + (Number(r.ev) || 0)); });
     const st = new Map();
     modelMonth.forEach((r) => st.set(r.model, r.status));
     brandMonth.forEach((r) => st.set(r.brand, r.status));
     return [...by].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10)
-      .map(([name, sales], i) => ({rank: i + 1, name, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null, pi: st.get(name) === 'параллельный импорт'}));
+      .map(([name, sales], i) => ({rank: i + 1, name, sales, share: seg ? Math.round(sales / seg * 1000) / 10 : null, pi: st.get(name) === 'параллельный импорт', piPart: st.get(name) === 'официальный' ? (part.get(name) || 0) : 0}));
   }
 });
 dash.calc('monthlyFuel', {
@@ -705,6 +713,10 @@ function tableDraw(id, nameKey, emptyText) {
         tr.classList.add('cs-pi');
         const tag = document.createElement('span'); tag.className = 'cs-pi-tag'; tag.textContent = 'пар. импорт';
         nc.appendChild(tag);
+      }
+      if (r.piPart > 0) {
+        const pp = document.createElement('span'); pp.className = 'cs-pi-part'; pp.textContent = 'в т.ч. пар. импорт ' + F.int(r.piPart);
+        nc.appendChild(pp);
       }
       const s = tr.insertCell(); s.className = 'cs-n'; s.textContent = F.int(r.sales);
       const sh = tr.insertCell(); sh.className = 'cs-n'; sh.textContent = r.share == null ? '—' : F.pct(r.share);
