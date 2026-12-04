@@ -65,10 +65,12 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .cs-t tr.cs-sel td{background:var(--color-border-line);font-weight:var(--cds-font-weight-medium)}
 .cs-t tr.cs-pi td{background:rgba(128,128,128,.09)}
 .cs-pi-tag{margin-left:8px;padding:1px 6px;border-radius:4px;font-size:11px;background:rgba(128,128,128,.18);color:var(--color-fg-muted);white-space:nowrap}
-.cs-yoy{padding:0}
-.cs-yoy > summary{list-style:none;cursor:pointer;padding:var(--cds-pad-lg);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cs-yoy{padding:0;border-color:rgba(42,120,214,.45);overflow:hidden}
+.cs-yoy > summary{list-style:none;cursor:pointer;padding:var(--cds-pad-lg);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:rgba(42,120,214,.09)}
+.cs-yoy > summary:hover{background:rgba(42,120,214,.15)}
+.cs-yoy[open] > summary{margin-bottom:var(--cds-gap-md)}
 .cs-yoy > summary::-webkit-details-marker{display:none}
-.cs-yoy > summary::before{content:'▸';color:var(--color-fg-muted);font-size:14px;width:12px}
+.cs-yoy > summary::before{content:'▸';color:#2a78d6;font-size:14px;width:12px}
 .cs-yoy[open] > summary::before{content:'▾'}
 .cs-yoy-hint{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .cs-yoy-body{padding:0 var(--cds-pad-lg) var(--cds-pad-lg)}
